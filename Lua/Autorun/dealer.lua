@@ -5,6 +5,10 @@
 local modPath = ...
 local folder = modPath .. "/Lua/dealer/"
 
+-- LuaCs may run this file a second time with another mod's folder
+-- (seen with a submarine package). There is nothing to load there.
+if not File.Exists(folder .. "config.lua") then return end
+
 local DEALERS = loadfile(folder .. "config.lua")()
 
 loadfile(folder .. "selling.lua")(DEALERS)
