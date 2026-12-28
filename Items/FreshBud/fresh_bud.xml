@@ -13,6 +13,7 @@
     impactsoundtag="impact_soft"
   >
     <Sprite texture="%ModDir%/Items/FreshBud/public/freshbud_128.png" sourcerect="0,0,128,128" origin="0.5,0.5" depth="0.55" />
+    <Quality />
     <Body radius="45" density="9" />
     <!-- 50 % semínko, 50 % organic fiber -->
     <Deconstruct time="10" chooserandom="true" amount="1">

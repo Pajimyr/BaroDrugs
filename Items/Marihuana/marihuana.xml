@@ -17,6 +17,7 @@
     <Price baseprice="167" sold="false">
       <Price storeidentifier="merchantdealer" sold="true" minavailable="1" maxavailable="5" buyingpricemultiplier="0.72" />
     </Price>
+    <Quality />
     <Body radius="45" density="9" />
     <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" />
   </Item>

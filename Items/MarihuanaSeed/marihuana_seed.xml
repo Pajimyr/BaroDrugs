@@ -79,6 +79,7 @@
         <VineSprite type="StumpRight" sourcerect="896,128,128,128" />
       </VineSprites>
     </Growable>
+    <Quality />
     <Body radius="45" density="10.1" />
     <Holdable
       canBeCombined="false"
