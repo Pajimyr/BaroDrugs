@@ -18,7 +18,7 @@ Cigarette paper is fabricated from 2 organic fiber, a blunt from 1 marijuana and
 
 The high does not hit at once. Smoke is absorbed over about half a minute, so you can have a second one while you still feel fine and regret it later.
 
-![Buying from the dealer](media/shop.gif)
+![A bad trip ending in a fall](media/fall.gif)
 
 ### Quality
 
@@ -49,7 +49,7 @@ When they are there, look for the purple leaf. They usually stand in the crew qu
 
 ![The dealer and the purple leaf marker, above their head and at the edge of the screen](media/dealer.jpg)
 
-![A bad trip ending in a fall](media/fall.gif)
+![Buying from the dealer](media/shop.gif)
 
 ## Installation
 
