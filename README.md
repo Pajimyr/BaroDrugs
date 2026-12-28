@@ -1,6 +1,6 @@
 # BaroDrugs
 
-A drug mod for [Barotrauma](https://barotraumagame.com/) (game version 1.15.41.0). In game it is listed as **Drugs (Azar)**.
+A drug mod for [Barotrauma](https://barotraumagame.com/) (game version 1.15.41.0).
 
 ## The idea
 
@@ -10,7 +10,7 @@ Life in a submarine under Europa's ice is rough, and someone on board is going t
 
 1. Subscribe to [LuaCsForBarotrauma](https://steamcommunity.com/sharedfiles/filedetails/?id=2559634234) on the Steam Workshop and enable it. The dealer is written in Lua.
 2. Clone this repository into Barotrauma's `LocalMods` folder.
-3. Enable **Drugs (Azar)** in the content package list.
+3. Enable **BaroDrugs** in the content package list.
 
 In multiplayer everyone needs the mod.
 
