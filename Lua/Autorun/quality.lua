@@ -11,5 +11,6 @@ if not File.Exists(folder .. "config.lua") then return end
 local CONFIG = loadfile(folder .. "config.lua")()
 
 loadfile(folder .. "cannabis.lua")(CONFIG)
-local getYield = loadfile(folder .. "yield.lua")(CONFIG)
+local getYield, setYield = loadfile(folder .. "yield.lua")(CONFIG)
+loadfile(folder .. "plant.lua")(CONFIG, getYield, setYield)
 loadfile(folder .. "tooltip.lua")(CONFIG, getYield)
