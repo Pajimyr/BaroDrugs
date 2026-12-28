@@ -20,8 +20,6 @@ The high does not hit at once. Smoke is absorbed over about half a minute, so yo
 
 ![Smoking a blunt](media/smoke.gif)
 
-There is also the Knoppers Blunt (1 blunt and 2 marijuana). The walls breathe and you can barely see. You should not smoke it.
-
 ### Quality
 
 Every seed, bud and blunt carries **cannabis quality** from 1 to 3 stars. It decides how good the high is. Seeds and fresh buds also carry **yield** from 1 to 3 stars, which gives a 0 %, 35 % or 75 % chance of an extra bud. Both are inherited from the seed, shown in the item tooltip, and different qualities do not stack.
@@ -35,29 +33,7 @@ The only way to better genes is to deconstruct fresh buds. Each bud turns into a
 
 The better one value already is, the harder it gets to raise the other: its upgrade chances are halved next to a 2★ and cut to a fifth next to a 3★. The deconstructor shows the odds for the bud that is next in line.
 
-### The high
-
-| High | What happens |
-|---|---|
-| below 70 | A good high: **Hyperactivity** (movement, swimming, melee speed) and **In the Flow** (repair speed), but your skills drop a bit |
-| 70 to 90 | Bad trip: drunken walk, stumbling, nausea, paranoia with hallucinations, heartbeat in your ears |
-| over 90 | Knocked out and trembling |
-| over 100 | You forget to breathe. The higher you are, the faster you suffocate |
-| 150 | Death |
-
-Better weed is kinder, lasts longer and hits harder when you overdo it:
-
-| | 1★ | 2★ | 3★ |
-|---|---|---|---|
-| Buffs | +10 % | +20 % | +35 % |
-| Skills (good high / bad trip) | -10 / -20 | -5 / -10 | -3 / -5 |
-| Screen effects and paranoia | full | weaker | weakest |
-| Stumble every | 10-18 s | 20-30 s | 35-50 s |
-| Nausea every | 15-20 s | 30-40 s | 60-80 s |
-| High wears off (from 70) | 3 min | 4 min | 5 min |
-| Knocked out (from 100 to 90) | 1 min | 1.5 min | 2 min |
-
-One blunt smoked in one go lands you in a short bad trip. Two in a row will probably kill you unless someone helps.
+Better weed is kinder, lasts longer and hits harder when you overdo it. Be carefull, if you overdo it too much, you forget to breathe.
 
 Only one quality is active at a time. When a better one kicks in, the weaker high is gone.
 
