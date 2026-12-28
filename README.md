@@ -69,11 +69,12 @@ Work in progress. Some values are still set for testing: the dealer spawns in ev
 
 ### Quality
 
-- [ ] Yield quality, up to 5 stars: more buds per plant
-- [ ] Weed quality, up to 5 stars: better effects and fewer side effects
-- [ ] Low quality does the opposite
+- [ ] Yield quality, 1 to 3 stars: more buds per plant
+- [ ] Weed quality, 1 to 3 stars: 1 star is the current effect, better stars add buffs and soften the downsides
 - [ ] Seeds keep the quality of their parent plant
-- [ ] Chance to grow a better plant, and to get a better seed by deconstructing it
+- [ ] Deconstructing buds may upgrade the seed, the only way to better quality; odds depend on the current level
+- [ ] Deconstructing may also downgrade a seed above 1 star, or destroy the bud
+- [ ] Medicine that pulls you out of an overdose, a job for the doctor
 
 ### Side effects and addiction
 
@@ -98,6 +99,7 @@ Work in progress. Some values are still set for testing: the dealer spawns in ev
 - [ ] Bongs and water pipes
 - [ ] Drug based recipes (painkillers) for the medical fabricator
 - [ ] Handheld, wall mounted drug fabricator
+- [ ] Basic drug fabricator adds 20 percentage points to the seed upgrade odds, the upgraded one 35
 - [ ] Combining drugs into new ones
 - [ ] Mixing drugs with ethanol or morphine
 - [ ] Harder drugs with overdoses
