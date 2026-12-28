@@ -33,7 +33,7 @@ The only way to better genes is to deconstruct fresh buds. Each bud turns into a
 
 The better one value already is, the harder it gets to raise the other: its upgrade chances are halved next to a 2★ and cut to a fifth next to a 3★. The deconstructor shows the odds for the bud that is next in line.
 
-Better weed is kinder, lasts longer and hits harder when you overdo it. Be carefull, if you overdo it too much, you forget to breathe.
+Better weed is kinder, lasts longer and hits harder when you overdo it. Be careful, if you overdo it too much, you forget to breathe.
 
 Only one quality is active at a time. When a better one kicks in, the weaker high is gone.
 
@@ -46,6 +46,8 @@ The dealer is where everything starts: they sell seeds and marijuana, and are th
 **They are not in every outpost.** Each time you start a round in an outpost there is a 40 % chance they show up. If you don't see them, the mod is not broken, you were just unlucky. Try the next outpost.
 
 When they are there, look for the purple leaf. They usually stand in the crew quarters; in an outpost without them, in a hallway or somewhere else inside.
+
+![The dealer and the purple leaf marker, above their head and at the edge of the screen](media/dealer.jpg)
 
 ![The dealer's store](media/store.jpg)
 
