@@ -7,7 +7,7 @@
 return {
     merchantdealer = {
         npcSet = "drugs_npcs",
-        chance = 1,
+        chance = 0.4,
         icon = "/NPC/public/dealer_icon.png",
         color = Color(150, 112, 168),
         items = { marihuana = true, marihuana_seed = true },
