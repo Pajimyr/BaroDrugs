@@ -3,7 +3,7 @@
   <!-- One High per cannabis quality, all built the same way:
        0-70 good high with buffs, 70-90 bad trip, 90+ knocked
        out, 100+ you forget to breathe, 150 is death (in
-       Lua/quality/smoking.lua).
+       Lua/server/smoking.lua).
        Better quality = smaller skill penalty, weaker screen
        effects and paranoia, rarer stumbling and nausea, longer
        high and longer knockout -->

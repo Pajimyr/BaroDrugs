@@ -2,7 +2,7 @@
 <Afflictions>
   <!-- Hidden: smoke that has not been absorbed yet. It turns
        into High over time, so the high hits with a delay.
-       One per quality. Lua/quality/smoking.lua fills it -->
+       One per quality. Lua/server/smoking.lua fills it -->
   <Affliction
     name="Smoke"
     identifier="marihuana_smoke"
