@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Afflictions>
+  <!-- Hidden: smoke that has not been absorbed yet. It turns
+       into High over time, so the high hits with a delay.
+       One per quality. Lua/quality/smoking.lua fills it -->
+  <Affliction
+    name="Smoke"
+    identifier="marihuana_smoke"
+    type="marihuana_smoke"
+    limbspecific="false"
+    maxstrength="300"
+    showiconthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="300" strengthchange="-3">
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_high" amount="3" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction
+    name="Smoke"
+    identifier="marihuana_smoke2"
+    type="marihuana_smoke"
+    limbspecific="false"
+    maxstrength="300"
+    showiconthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="300" strengthchange="-3">
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_high2" amount="3" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <Affliction
+    name="Smoke"
+    identifier="marihuana_smoke3"
+    type="marihuana_smoke"
+    limbspecific="false"
+    maxstrength="300"
+    showiconthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="300" strengthchange="-3">
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_high3" amount="3" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+</Afflictions>

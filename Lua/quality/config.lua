@@ -14,6 +14,17 @@ return {
         marihuana_fresh = true,
     },
 
+    -- smoking: how much smoke one second of a blunt gives
+    -- (a whole blunt lasts about 7 seconds)
+    smokePerSecond = 12,
+
+    -- High goes up to 150, reaching it kills on the spot
+    deadlyHigh = 149,
+
+    -- afflictions from 1 to 3 stars
+    highAfflictions = { "marihuana_high", "marihuana_high2", "marihuana_high3" },
+    smokeAfflictions = { "marihuana_smoke", "marihuana_smoke2", "marihuana_smoke3" },
+
     -- deconstructing a bud, 0.12 means 12 %
 
     -- chance to get nothing but organic fiber,

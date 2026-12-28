@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Afflictions>
-  <!-- Bad trip: visible while High is 50 or more. Kept alive by High, gone right after it drops -->
+  <!-- Bad trip: visible while High is 70 or more. Kept alive by High, gone right after it drops -->
   <Affliction
     name="Bad trip"
     description="Cold sweat, head is spinning and you feel like throwing up."
@@ -17,20 +17,7 @@
       strengthchange="-50"
       minfacetint="150,190,130,110"
       maxfacetint="150,190,130,110"
-    >
-      <StatValue stattype="SwimmingSpeed" minvalue="-0.2" maxvalue="-0.2" />
-    </Effect>
-    <!-- Waves of nausea -->
-    <PeriodicEffect
-      mininterval="15"
-      maxinterval="20"
-      minstrength="1"
-      maxstrength="10"
-    >
-      <StatusEffect target="Character" disabledeltatime="true">
-        <Affliction identifier="nausea" amount="25" />
-      </StatusEffect>
-    </PeriodicEffect>
+    />
     <icon
       texture="%ModDir%/Afflictions/status_badtrip.png"
       sourcerect="0,0,128,128"

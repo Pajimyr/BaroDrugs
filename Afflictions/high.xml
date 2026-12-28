@@ -1,81 +1,62 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Afflictions>
+  <!-- One High per cannabis quality, all built the same way:
+       0-70 good high with buffs, 70-90 bad trip, 90+ knocked
+       out, 100+ you forget to breathe, 150 is death (in
+       Lua/quality/smoking.lua).
+       Better quality = smaller skill penalty, weaker screen
+       effects and paranoia, rarer stumbling and nausea, longer
+       high and longer knockout -->
+  <!-- 1-star quality -->
   <Affliction
-    name="High"
+    name="High *"
     description="Everything is just alright..."
     identifier="marihuana_high"
     type="marihuana_high"
     isbuff="true"
     limbspecific="false"
-    maxstrength="100"
+    maxstrength="150"
   >
-    <!-- 0-50: good high -->
+    <!-- 0-70: good high -->
     <Effect
       minstrength="0"
-      maxstrength="50"
-      strengthchange="-1"
-      minspeedmultiplier="1.0"
-      maxspeedmultiplier="0.9"
-      minchromaticaberration="0"
-      maxchromaticaberration="10"
-      minscreenblur="0"
-      maxscreenblur="0.25"
+      maxstrength="70"
+      strengthchange="-0.389"
+      minchromaticaberration="3"
+      maxchromaticaberration="16"
+      minscreenblur="0.08"
+      maxscreenblur="0.4"
     >
-      <StatValue stattype="RepairSpeed" minvalue="-0.1" maxvalue="-0.1" />
-      <StatValue
-        stattype="MechanicalSkillBonus"
-        minvalue="-10"
-        maxvalue="-10"
-      />
-      <StatValue
-        stattype="ElectricalSkillBonus"
-        minvalue="-10"
-        maxvalue="-10"
-      />
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-10" maxvalue="-10" />
       <StatValue stattype="HelmSkillBonus" minvalue="-10" maxvalue="-10" />
       <StatValue stattype="WeaponsSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_hyperactivity" amount="100" />
+        <Affliction identifier="marihuana_flow" amount="100" />
+      </StatusEffect>
     </Effect>
-    <!-- 50-100: bad trip -->
+    <!-- 70-90: bad trip -->
     <Effect
-      minstrength="50"
+      minstrength="70"
       maxstrength="90"
       strengthchange="-1"
-      minspeedmultiplier="0.8"
-      maxspeedmultiplier="0.65"
-      minchromaticaberration="10"
-      maxchromaticaberration="30"
-      minscreenblur="0.25"
-      maxscreenblur="0.6"
+      minchromaticaberration="20"
+      maxchromaticaberration="35"
+      minscreenblur="0.4"
+      maxscreenblur="0.7"
       minscreendistort="0"
       maxscreendistort="0.2"
     >
-      <StatValue stattype="RepairSpeed" minvalue="-0.2" maxvalue="-0.2" />
-      <StatValue
-        stattype="MechanicalSkillBonus"
-        minvalue="-20"
-        maxvalue="-20"
-      />
-      <StatValue
-        stattype="ElectricalSkillBonus"
-        minvalue="-20"
-        maxvalue="-20"
-      />
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-20" maxvalue="-20" />
       <StatValue stattype="HelmSkillBonus" minvalue="-20" maxvalue="-20" />
       <StatValue stattype="WeaponsSkillBonus" minvalue="-20" maxvalue="-20" />
       <StatusEffect target="Character">
-        <TriggerAnimation
-          Type="Walk"
-          filename="DrunkenWalk"
-          priority="4"
-          ExpectedSpecies="Human"
-        />
-        <TriggerAnimation
-          Type="Run"
-          filename="DrunkenRun"
-          priority="4"
-          ExpectedSpecies="Human"
-        />
+        <TriggerAnimation Type="Walk" filename="DrunkenWalk" priority="4" ExpectedSpecies="Human" />
+        <TriggerAnimation Type="Run" filename="DrunkenRun" priority="4" ExpectedSpecies="Human" />
       </StatusEffect>
+      <!-- paranoia loses 3 per second on its own -->
       <StatusEffect target="Character">
         <Affliction identifier="marihuana_paranoia" amount="6" />
       </StatusEffect>
@@ -84,52 +65,38 @@
       </StatusEffect>
       <!-- Heartbeat -->
       <StatusEffect target="Character" interval="1">
-        <Sound
-          file="Content/Sounds/HeartbeatSystole1.ogg"
-          range="200"
-          selectionmode="Random"
-        />
+        <Sound file="Content/Sounds/HeartbeatSystole1.ogg" range="200" selectionmode="Random" />
         <Sound file="Content/Sounds/HeartbeatSystole2.ogg" range="200" />
         <Sound file="Content/Sounds/HeartbeatSystole3.ogg" range="200" />
       </StatusEffect>
     </Effect>
-    <!-- Random stumble: 2 s ragdoll every 10-18 s between 50 and 90 -->
-    <PeriodicEffect
-      mininterval="10"
-      maxinterval="18"
-      minstrength="50"
-      maxstrength="90"
-    >
+    <!-- Random stumble: 2 s ragdoll between 70 and 90 -->
+    <PeriodicEffect mininterval="10" maxinterval="18" minstrength="70" maxstrength="90">
       <StatusEffect target="Character" disabledeltatime="true">
         <Affliction identifier="stun" amount="2" />
       </StatusEffect>
     </PeriodicEffect>
-    <!-- Peak of the bad trip (90+): knocked out and trembling -->
+    <!-- Waves of nausea from the bad trip up -->
+    <PeriodicEffect mininterval="15" maxinterval="20" minstrength="70" maxstrength="150">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="nausea" amount="25" />
+      </StatusEffect>
+    </PeriodicEffect>
+    <!-- 90-100: knocked out and trembling -->
     <Effect
       minstrength="90"
       maxstrength="100"
-      strengthchange="-1"
+      strengthchange="-0.167"
       convulseamount="0.25"
-      minspeedmultiplier="0.75"
-      maxspeedmultiplier="0.5"
-      minchromaticaberration="30"
+      minchromaticaberration="35"
       maxchromaticaberration="80"
-      minscreenblur="0.6"
+      minscreenblur="0.7"
       maxscreenblur="1.5"
       minscreendistort="0.2"
       maxscreendistort="0.8"
     >
-      <StatValue stattype="RepairSpeed" minvalue="-0.2" maxvalue="-0.2" />
-      <StatValue
-        stattype="MechanicalSkillBonus"
-        minvalue="-20"
-        maxvalue="-20"
-      />
-      <StatValue
-        stattype="ElectricalSkillBonus"
-        minvalue="-20"
-        maxvalue="-20"
-      />
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-20" maxvalue="-20" />
       <StatValue stattype="HelmSkillBonus" minvalue="-20" maxvalue="-20" />
       <StatValue stattype="WeaponsSkillBonus" minvalue="-20" maxvalue="-20" />
       <StatusEffect target="Character" setvalue="true">
@@ -141,6 +108,424 @@
       <!-- Ringing ears -->
       <StatusEffect target="Character" interval="9">
         <Sound file="Content/Sounds/Tinnitus1.ogg" range="200" />
+      </StatusEffect>
+    </Effect>
+    <!-- 100+: forgets to breathe, High drops faster here -->
+    <Effect
+      minstrength="100"
+      maxstrength="150"
+      strengthchange="-0.5"
+      convulseamount="0.25"
+      minchromaticaberration="80"
+      maxchromaticaberration="120"
+      minscreenblur="1.5"
+      maxscreenblur="2"
+      minscreendistort="0.8"
+      maxscreendistort="1"
+    >
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatusEffect target="Character" setvalue="true">
+        <Affliction identifier="stun" amount="1" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_badtrip" amount="100" />
+      </StatusEffect>
+      <!-- Ringing ears -->
+      <StatusEffect target="Character" interval="9">
+        <Sound file="Content/Sounds/Tinnitus1.ogg" range="200" />
+      </StatusEffect>
+      <!-- Suffocation: the higher the High, the faster.
+           Slower once passed out, so a medic has a chance -->
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high="gte 100" />
+        <Conditional marihuana_high="lt 115" />
+        <Conditional oxygenlow="lt 125" />
+        <Affliction identifier="oxygenlow" amount="12" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high="gte 100" />
+        <Conditional marihuana_high="lt 115" />
+        <Conditional oxygenlow="gte 125" />
+        <Affliction identifier="oxygenlow" amount="1" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high="gte 115" />
+        <Conditional marihuana_high="lt 130" />
+        <Conditional oxygenlow="lt 125" />
+        <Affliction identifier="oxygenlow" amount="15" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high="gte 115" />
+        <Conditional marihuana_high="lt 130" />
+        <Conditional oxygenlow="gte 125" />
+        <Affliction identifier="oxygenlow" amount="3" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high="gte 130" />
+        <Conditional marihuana_high="lt 151" />
+        <Conditional oxygenlow="lt 125" />
+        <Affliction identifier="oxygenlow" amount="20" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high="gte 130" />
+        <Conditional marihuana_high="lt 151" />
+        <Conditional oxygenlow="gte 125" />
+        <Affliction identifier="oxygenlow" amount="6" />
+      </StatusEffect>
+    </Effect>
+    <icon
+      texture="%ModDir%/Afflictions/status_high.png"
+      sourcerect="0,0,128,128"
+      color="255,255,255,255"
+      origin="0,0"
+    />
+  </Affliction>
+  <!-- 2-star quality -->
+  <Affliction
+    name="High **"
+    description="Everything is just alright..."
+    identifier="marihuana_high2"
+    type="marihuana_high"
+    isbuff="true"
+    limbspecific="false"
+    maxstrength="150"
+  >
+    <!-- 0-70: good high -->
+    <Effect
+      minstrength="0"
+      maxstrength="70"
+      strengthchange="-0.292"
+      minchromaticaberration="3"
+      maxchromaticaberration="8"
+      minscreenblur="0.08"
+      maxscreenblur="0.2"
+    >
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_hyperactivity2" amount="100" />
+        <Affliction identifier="marihuana_flow2" amount="100" />
+      </StatusEffect>
+    </Effect>
+    <!-- 70-90: bad trip -->
+    <Effect
+      minstrength="70"
+      maxstrength="90"
+      strengthchange="-1"
+      minchromaticaberration="10"
+      maxchromaticaberration="17.5"
+      minscreenblur="0.2"
+      maxscreenblur="0.35"
+      minscreendistort="0"
+      maxscreendistort="0.1"
+    >
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatusEffect target="Character">
+        <TriggerAnimation Type="Walk" filename="DrunkenWalk" priority="4" ExpectedSpecies="Human" />
+        <TriggerAnimation Type="Run" filename="DrunkenRun" priority="4" ExpectedSpecies="Human" />
+      </StatusEffect>
+      <!-- paranoia loses 3 per second on its own -->
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_paranoia" amount="4.5" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_badtrip" amount="100" />
+      </StatusEffect>
+      <!-- Heartbeat -->
+      <StatusEffect target="Character" interval="1">
+        <Sound file="Content/Sounds/HeartbeatSystole1.ogg" range="200" selectionmode="Random" />
+        <Sound file="Content/Sounds/HeartbeatSystole2.ogg" range="200" />
+        <Sound file="Content/Sounds/HeartbeatSystole3.ogg" range="200" />
+      </StatusEffect>
+    </Effect>
+    <!-- Random stumble: 2 s ragdoll between 70 and 90 -->
+    <PeriodicEffect mininterval="20" maxinterval="30" minstrength="70" maxstrength="90">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="stun" amount="2" />
+      </StatusEffect>
+    </PeriodicEffect>
+    <!-- Waves of nausea from the bad trip up -->
+    <PeriodicEffect mininterval="30" maxinterval="40" minstrength="70" maxstrength="150">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="nausea" amount="25" />
+      </StatusEffect>
+    </PeriodicEffect>
+    <!-- 90-100: knocked out and trembling -->
+    <Effect
+      minstrength="90"
+      maxstrength="100"
+      strengthchange="-0.111"
+      convulseamount="0.25"
+      minchromaticaberration="17.5"
+      maxchromaticaberration="40"
+      minscreenblur="0.35"
+      maxscreenblur="0.75"
+      minscreendistort="0.1"
+      maxscreendistort="0.4"
+    >
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatusEffect target="Character" setvalue="true">
+        <Affliction identifier="stun" amount="1" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_badtrip" amount="100" />
+      </StatusEffect>
+      <!-- Ringing ears -->
+      <StatusEffect target="Character" interval="9">
+        <Sound file="Content/Sounds/Tinnitus1.ogg" range="200" />
+      </StatusEffect>
+    </Effect>
+    <!-- 100+: forgets to breathe, High drops faster here -->
+    <Effect
+      minstrength="100"
+      maxstrength="150"
+      strengthchange="-0.5"
+      convulseamount="0.25"
+      minchromaticaberration="40"
+      maxchromaticaberration="60"
+      minscreenblur="0.75"
+      maxscreenblur="1"
+      minscreendistort="0.4"
+      maxscreendistort="0.5"
+    >
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatusEffect target="Character" setvalue="true">
+        <Affliction identifier="stun" amount="1" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_badtrip" amount="100" />
+      </StatusEffect>
+      <!-- Ringing ears -->
+      <StatusEffect target="Character" interval="9">
+        <Sound file="Content/Sounds/Tinnitus1.ogg" range="200" />
+      </StatusEffect>
+      <!-- Suffocation: the higher the High, the faster.
+           Slower once passed out, so a medic has a chance -->
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high2="gte 100" />
+        <Conditional marihuana_high2="lt 115" />
+        <Conditional oxygenlow="lt 125" />
+        <Affliction identifier="oxygenlow" amount="12" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high2="gte 100" />
+        <Conditional marihuana_high2="lt 115" />
+        <Conditional oxygenlow="gte 125" />
+        <Affliction identifier="oxygenlow" amount="1" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high2="gte 115" />
+        <Conditional marihuana_high2="lt 130" />
+        <Conditional oxygenlow="lt 125" />
+        <Affliction identifier="oxygenlow" amount="15" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high2="gte 115" />
+        <Conditional marihuana_high2="lt 130" />
+        <Conditional oxygenlow="gte 125" />
+        <Affliction identifier="oxygenlow" amount="3" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high2="gte 130" />
+        <Conditional marihuana_high2="lt 151" />
+        <Conditional oxygenlow="lt 125" />
+        <Affliction identifier="oxygenlow" amount="20" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high2="gte 130" />
+        <Conditional marihuana_high2="lt 151" />
+        <Conditional oxygenlow="gte 125" />
+        <Affliction identifier="oxygenlow" amount="6" />
+      </StatusEffect>
+    </Effect>
+    <icon
+      texture="%ModDir%/Afflictions/status_high.png"
+      sourcerect="0,0,128,128"
+      color="255,255,255,255"
+      origin="0,0"
+    />
+  </Affliction>
+  <!-- 3-star quality -->
+  <Affliction
+    name="High ***"
+    description="Everything is just alright..."
+    identifier="marihuana_high3"
+    type="marihuana_high"
+    isbuff="true"
+    limbspecific="false"
+    maxstrength="150"
+  >
+    <!-- 0-70: good high -->
+    <Effect
+      minstrength="0"
+      maxstrength="70"
+      strengthchange="-0.233"
+      minchromaticaberration="3"
+      maxchromaticaberration="4"
+      minscreenblur="0.08"
+      maxscreenblur="0.1"
+    >
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-3" maxvalue="-3" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-3" maxvalue="-3" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-3" maxvalue="-3" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-3" maxvalue="-3" />
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_hyperactivity3" amount="100" />
+        <Affliction identifier="marihuana_flow3" amount="100" />
+      </StatusEffect>
+    </Effect>
+    <!-- 70-90: bad trip -->
+    <Effect
+      minstrength="70"
+      maxstrength="90"
+      strengthchange="-1"
+      minchromaticaberration="5"
+      maxchromaticaberration="8.75"
+      minscreenblur="0.1"
+      maxscreenblur="0.175"
+      minscreendistort="0"
+      maxscreendistort="0.05"
+    >
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatusEffect target="Character">
+        <TriggerAnimation Type="Walk" filename="DrunkenWalk" priority="4" ExpectedSpecies="Human" />
+        <TriggerAnimation Type="Run" filename="DrunkenRun" priority="4" ExpectedSpecies="Human" />
+      </StatusEffect>
+      <!-- paranoia loses 3 per second on its own -->
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_paranoia" amount="3.75" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_badtrip" amount="100" />
+      </StatusEffect>
+      <!-- Heartbeat -->
+      <StatusEffect target="Character" interval="1">
+        <Sound file="Content/Sounds/HeartbeatSystole1.ogg" range="200" selectionmode="Random" />
+        <Sound file="Content/Sounds/HeartbeatSystole2.ogg" range="200" />
+        <Sound file="Content/Sounds/HeartbeatSystole3.ogg" range="200" />
+      </StatusEffect>
+    </Effect>
+    <!-- Random stumble: 2 s ragdoll between 70 and 90 -->
+    <PeriodicEffect mininterval="35" maxinterval="50" minstrength="70" maxstrength="90">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="stun" amount="2" />
+      </StatusEffect>
+    </PeriodicEffect>
+    <!-- Waves of nausea from the bad trip up -->
+    <PeriodicEffect mininterval="60" maxinterval="80" minstrength="70" maxstrength="150">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="nausea" amount="25" />
+      </StatusEffect>
+    </PeriodicEffect>
+    <!-- 90-100: knocked out and trembling -->
+    <Effect
+      minstrength="90"
+      maxstrength="100"
+      strengthchange="-0.083"
+      convulseamount="0.25"
+      minchromaticaberration="8.75"
+      maxchromaticaberration="20"
+      minscreenblur="0.175"
+      maxscreenblur="0.375"
+      minscreendistort="0.05"
+      maxscreendistort="0.2"
+    >
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatusEffect target="Character" setvalue="true">
+        <Affliction identifier="stun" amount="1" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_badtrip" amount="100" />
+      </StatusEffect>
+      <!-- Ringing ears -->
+      <StatusEffect target="Character" interval="9">
+        <Sound file="Content/Sounds/Tinnitus1.ogg" range="200" />
+      </StatusEffect>
+    </Effect>
+    <!-- 100+: forgets to breathe, High drops faster here -->
+    <Effect
+      minstrength="100"
+      maxstrength="150"
+      strengthchange="-0.5"
+      convulseamount="0.25"
+      minchromaticaberration="20"
+      maxchromaticaberration="30"
+      minscreenblur="0.375"
+      maxscreenblur="0.5"
+      minscreendistort="0.2"
+      maxscreendistort="0.25"
+    >
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatusEffect target="Character" setvalue="true">
+        <Affliction identifier="stun" amount="1" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_badtrip" amount="100" />
+      </StatusEffect>
+      <!-- Ringing ears -->
+      <StatusEffect target="Character" interval="9">
+        <Sound file="Content/Sounds/Tinnitus1.ogg" range="200" />
+      </StatusEffect>
+      <!-- Suffocation: the higher the High, the faster.
+           Slower once passed out, so a medic has a chance -->
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high3="gte 100" />
+        <Conditional marihuana_high3="lt 115" />
+        <Conditional oxygenlow="lt 125" />
+        <Affliction identifier="oxygenlow" amount="12" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high3="gte 100" />
+        <Conditional marihuana_high3="lt 115" />
+        <Conditional oxygenlow="gte 125" />
+        <Affliction identifier="oxygenlow" amount="1" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high3="gte 115" />
+        <Conditional marihuana_high3="lt 130" />
+        <Conditional oxygenlow="lt 125" />
+        <Affliction identifier="oxygenlow" amount="15" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high3="gte 115" />
+        <Conditional marihuana_high3="lt 130" />
+        <Conditional oxygenlow="gte 125" />
+        <Affliction identifier="oxygenlow" amount="3" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high3="gte 130" />
+        <Conditional marihuana_high3="lt 151" />
+        <Conditional oxygenlow="lt 125" />
+        <Affliction identifier="oxygenlow" amount="20" />
+      </StatusEffect>
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" ConditionalComparison="And">
+        <Conditional marihuana_high3="gte 130" />
+        <Conditional marihuana_high3="lt 151" />
+        <Conditional oxygenlow="gte 125" />
+        <Affliction identifier="oxygenlow" amount="6" />
       </StatusEffect>
     </Effect>
     <icon

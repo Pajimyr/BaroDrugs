@@ -13,6 +13,8 @@
   <Item file="%ModDir%/Items/FreshBud/fresh_bud.xml" />
   <Item file="%ModDir%/Items/DryingRack/drying_rack.xml" />
   <Afflictions file="%ModDir%/Afflictions/high.xml" />
+  <Afflictions file="%ModDir%/Afflictions/smoke.xml" />
+  <Afflictions file="%ModDir%/Afflictions/buffs.xml" />
   <Afflictions file="%ModDir%/Afflictions/paranoia.xml" />
   <Afflictions file="%ModDir%/Afflictions/badtrip.xml" />
   <Afflictions file="%ModDir%/Afflictions/knoppers.xml" />

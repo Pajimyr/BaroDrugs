@@ -29,8 +29,8 @@
       handle1="10,-5"
       msg="ItemMsgPickUpSelect"
     >
-      <StatusEffect type="OnSecondaryUse" target="Character" duration="5" stackable="false">
-        <Affliction identifier="marihuana_high" amount="7" />
+      <StatusEffect type="OnSecondaryUse" target="This">
+        <LuaHook name="drugs.smoked" />
       </StatusEffect>
       <StatusEffect type="OnSecondaryUse" target="This" Condition="-14.0">
         <ParticleEmitter
