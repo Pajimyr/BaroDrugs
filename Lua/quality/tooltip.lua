@@ -42,3 +42,5 @@ Hook.Patch("drugs.tooltipStars", "Barotrauma.Inventory+SlotReference", "RefreshT
         slot.Tooltip = RichString.Rich(text)
     end,
     Hook.HookMethodType.After)
+
+return stars

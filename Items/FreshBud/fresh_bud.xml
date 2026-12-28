@@ -15,13 +15,17 @@
     <Sprite texture="%ModDir%/Items/FreshBud/public/freshbud_128.png" sourcerect="0,0,128,128" origin="0.5,0.5" depth="0.55" />
     <Quality />
     <Body radius="45" density="9" />
-    <!-- 50 % semínko, 50 % organic fiber -->
-    <Deconstruct time="10" chooserandom="true" amount="1">
-      <Item identifier="marihuana_seed" commonness="1" />
-      <Item identifier="organicfiber" commonness="1" />
+    <!-- what comes out is decided in Lua/quality/decon.lua,
+         amount 0 only lists the items in the deconstructor -->
+    <Deconstruct time="10">
+      <Item identifier="marihuana_seed" amount="0" />
+      <Item identifier="organicfiber" amount="0" />
     </Deconstruct>
     <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect">
       <!-- condition snižuje drying rack; na nule se šiška změní v marihuanu -->
+      <StatusEffect type="OnDeconstructed" target="This">
+        <LuaHook name="drugs.deconstructed" />
+      </StatusEffect>
       <StatusEffect type="OnBroken" target="This">
         <LuaHook name="drugs.dried" />
         <SpawnItem identifier="marihuana" spawnposition="SameInventory" SpawnIfInventoryFull="true" SpawnIfNotInInventory="true" />
