@@ -57,7 +57,7 @@ When they are there, look for the purple leaf. They usually stand in the crew qu
 
 ## Status
 
-Work in progress, built and tested in singleplayer. Multiplayer sync is not handled yet.
+Work in progress, built and tested in singleplayer. Multiplayer sync was not tested yet, looking forward to feedback on that.
 
 If the Lua scripts are not running (check the F3 console), blunts do nothing and deconstructing a bud gives nothing. Run `cl_reloadluacs` or restart the game.
 
