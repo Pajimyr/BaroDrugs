@@ -1,0 +1,15 @@
+------------------------------------------------------------
+-- CONFIG: the list of dealers. Add new dealers and items here.
+-- npcSet = set in NPC/dealer.xml    chance = 1 means always
+-- icon   = white picture            items  = only this dealer buys them
+-- color  = tint of the icon and its arrow
+------------------------------------------------------------
+return {
+    merchantdealer = {
+        npcSet = "drugs_npcs",
+        chance = 1,
+        icon = "/NPC/public/dealer_icon.png",
+        color = Color(150, 112, 168),
+        items = { marihuana = true, marihuana_seed = true },
+    },
+}

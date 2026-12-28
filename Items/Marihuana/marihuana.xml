@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Items>
+  <Item
+    name="Marihuana"
+    identifier="marihuana"
+    description="Dried bud. Roll it with cigarette paper."
+    category="Material"
+    maxstacksize="32"
+    maxstacksizecharacterinventory="8"
+    Tags="smallitem,plantitem,marihuana_driedbud"
+    scale="0.25"
+    cargocontaineridentifier="metalcrate"
+    impactsoundtag="impact_soft"
+  >
+    <Sprite texture="%ModDir%/Items/Marihuana/public/marihuana_dried_128.png" sourcerect="0,0,128,128" origin="0.5,0.5" depth="0.55" />
+    <!-- dealer prodává za 120 (167 x 0.72), vykupuje za 50 (167 x 0.3); jiné obchody blokuje Lua/dealer/selling.lua -->
+    <Price baseprice="167" sold="false">
+      <Price storeidentifier="merchantdealer" sold="true" minavailable="1" maxavailable="5" buyingpricemultiplier="0.72" />
+    </Price>
+    <Body radius="45" density="9" />
+    <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" />
+  </Item>
+</Items>

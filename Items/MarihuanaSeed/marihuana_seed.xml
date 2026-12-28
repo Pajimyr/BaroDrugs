@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Items>
+  <Item
+    name="Marihuana Seed"
+    identifier="marihuana_seed"
+    description="Plant it in a planter. Picky about water."
+    category="Misc"
+    Tags="smallitem,seed,plantitem,biofuelprocessable,nonedibleplantseed"
+    maxstacksize="8"
+    cargocontaineridentifier="metalcrate"
+    scale="0.25"
+    impactsoundtag="impact_soft"
+  >
+    <Sprite texture="%ModDir%/Items/MarihuanaSeed/public/marihuana_seed_128.png" sourcerect="0,0,128,128" origin="0.5,0.5" depth="0.2" />
+    <PreferredContainer
+      primary="wreckstoragecab,abandonedstoragecab,piratestoragecab"
+      amount="1"
+      spawnprobability="0.1"
+    />
+    <PreferredContainer primary="seedbag" amount="1" spawnprobability="0.1" />
+    <!-- dealer prodává za 200 (133 x 1.5), vykupuje za 40 (133 x 0.3) -->
+    <Price baseprice="133">
+      <Price storeidentifier="merchantdealer" minavailable="3" buyingpricemultiplier="1.5" />
+    </Price>
+    <!-- hodnoty růstu a nároky jsou okopírované z tabáku -->
+    <Growable
+      grownplantname="entityname.marihuana_plant"
+      growthspeed="0.134"
+      pickingtime="3"
+      maximumvines="48"
+      healthpervine="10"
+      TooDryThreshold="0.4"
+      OverwaterThreshold="0.6"
+      DrynessDamage="0.071"
+      OverwaterDamage="0.095"
+      UnderfertilizedThreshold="0.2"
+      OverfertilizedThreshold="0.8"
+      UnderfertilizedDamage="0.1"
+      OverfertilizedDamage="0.1"
+      NotEnoughLightThreshold="15"
+      NotEnoughLightDamage="0.05"
+      SeedSpawnChance="0"
+      ProductSpawnChance="0.112"
+      flowerquantity="16"
+      baseflowerscale="0.25"
+      LeafProbability="1"
+      vinescale="0.255"
+      leaftint="255,255,255,255"
+      vinetint="255,255,255,255"
+      flowertint="255,255,255,255"
+    >
+      <ProducedItem
+        identifier="marihuana_fresh"
+        probabilityatmincondition="1.0"
+        probabilityatmaxcondition="1.0"
+        FertilizerConsumedPerFruiting="3"
+      />
+      <VineSprites vineatlas="%ModDir%/Items/MarihuanaSeed/public/hemp_stems.png" decayatlas="%ModDir%/Items/MarihuanaSeed/public/hemp_stems_decay.png">
+        <LeafSprite texture="%ModDir%/Items/MarihuanaSeed/public/hemp_leaves_1.png" sourcerect="0,0,256,256" />
+        <LeafSprite texture="%ModDir%/Items/MarihuanaSeed/public/hemp_leaves_2.png" sourcerect="0,0,256,256" />
+        <FlowerSprite texture="%ModDir%/Items/MarihuanaSeed/public/hemp_bud_1.png" sourcerect="0,0,128,128" />
+        <FlowerSprite texture="%ModDir%/Items/MarihuanaSeed/public/hemp_bud_2.png" sourcerect="0,0,128,128" />
+        <FlowerSprite texture="%ModDir%/Items/MarihuanaSeed/public/hemp_bud_3.png" sourcerect="0,0,128,128" />
+        <VineSprite type="TurnTopRight" sourcerect="0,0,128,128" />
+        <VineSprite type="TurnBottomRight" sourcerect="128,0,128,128" />
+        <VineSprite type="TurnBottomLeft" sourcerect="256,0,128,128" />
+        <VineSprite type="TurnTopLeft" sourcerect="384,0,128,128" />
+        <VineSprite type="HorizontalLine" sourcerect="512,0,128,128" />
+        <VineSprite type="VerticalLine" sourcerect="640,0,128,128" />
+        <VineSprite type="StumpTop" sourcerect="768,0,128,128" />
+        <VineSprite type="StumpLeft" sourcerect="896,0,128,128" />
+        <VineSprite type="TSectionRight" sourcerect="0,128,128,128" />
+        <VineSprite type="TSectionTop" sourcerect="128,128,128,128" />
+        <VineSprite type="TSectionLeft" sourcerect="256,128,128,128" />
+        <VineSprite type="TSectionBottom" sourcerect="384,128,128,128" />
+        <VineSprite type="CrossJunction" sourcerect="512,128,128,128" />
+        <VineSprite type="Stem" sourcerect="640,128,128,128" />
+        <VineSprite type="StumpBottom" sourcerect="768,128,128,128" />
+        <VineSprite type="StumpRight" sourcerect="896,128,128,128" />
+      </VineSprites>
+    </Growable>
+    <Body radius="45" density="10.1" />
+    <Holdable
+      canBeCombined="false"
+      slots="Any,RightHand,LeftHand"
+      handle1="0,0"
+      msg="ItemMsgPickUpSelect"
+    />
+  </Item>
+</Items>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<npcsets>
+  <npcset identifier="drugs_npcs">
+    <!-- identifier NPC je zároveň ID jeho obchodu (storeidentifier v <Price>) -->
+    <npc identifier="merchantdealer" job="assistant" behavior="StayInHull" campaigninteractiontype="Store">
+      <ItemSet commonness="1">
+        <Item identifier="idcard" equip="true" />
+        <Item identifier="headset" equip="true" />
+        <Item identifier="commonerclothes1" equip="true" />
+      </ItemSet>
+    </npc>
+  </npcset>
+</npcsets>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<prefabs>
+  <bluntsmoke
+    lifetime="5"
+    drag="1.5"
+    waterdrag="3"
+    startrotationmin="0"
+    startrotationmax="360"
+    velocitychange="0,0.3"
+    velocitychangewater="0,0.3"
+    startsizemin="0.15,0.15"
+    startsizemax="0.3,0.3"
+    sizechangemin="0.15,0.15"
+    sizechangemax="0.25,0.25"
+    growtime="0.3"
+    startcolor="170,210,160,150"
+    endcolor="120,160,120,0"
+    drawtarget="Both"
+    blendstate="AlphaBlend"
+    animduration="5"
+    loopanim="True"
+  >
+    <animatedsprite
+      texture="Content/Particles/Smoke.png"
+      sourcerect="0,0,4096,4096"
+      columns="8"
+      rows="8"
+      origin="0.5,0.5"
+    />
+  </bluntsmoke>
+</prefabs>

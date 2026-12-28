@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Items>
+  <Item
+    name="Drying Rack"
+    description="Mount on a wall and hang up to 3 fresh buds. Takes 3 minutes."
+    identifier="marihuana_dryingrack"
+    category="Misc"
+    Tags="mediumitem,dontsellitems"
+    scale="0.35"
+    isshootable="true"
+    GrabWhenSelected="true"
+  >
+    <Sprite
+      texture="%ModDir%/Items/DryingRack/public/drying_rack_empty.png"
+      sourcerect="0,0,384,320"
+      origin="0.5,0.5"
+      depth="0.8"
+    />
+    <!-- překryvy podle obsahu; čerstvé mají přednost (menší depth) -->
+    <DecorativeSprite
+      texture="%ModDir%/Items/DryingRack/public/drying_rack_dried.png"
+      sourcerect="0,0,384,320"
+      origin="0.5,0.5"
+      depth="0.795"
+    >
+      <IsActiveConditional
+        targetcontaineditem="true"
+        HasTag="marihuana_driedbud"
+      />
+    </DecorativeSprite>
+    <DecorativeSprite
+      texture="%ModDir%/Items/DryingRack/public/drying_rack_fresh.png"
+      sourcerect="0,0,384,320"
+      origin="0.5,0.5"
+      depth="0.79"
+    >
+      <IsActiveConditional
+        targetcontaineditem="true"
+        HasTag="marihuana_freshbud"
+      />
+    </DecorativeSprite>
+    <Body width="384" height="320" density="20" />
+    <Holdable
+      selectkey="Select"
+      pickkey="Use"
+      slots="RightHand+LeftHand"
+      msg="ItemMsgDetachWrench"
+      MsgWhenDropped="ItemMsgPickupSelect"
+      PickingTime="5.0"
+      holdpos="50,-20"
+      handle1="-20,0"
+      handle2="20,0"
+      attachable="true"
+      aimable="true"
+    >
+      <RequiredItem
+        items="wrench,deattachtool"
+        excludeditems="multitool"
+        type="Equipped"
+      />
+    </Holdable>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="15">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <ItemContainer
+      capacity="3"
+      maxstacksize="1"
+      canbeselected="true"
+      hideitems="true"
+      uilabel=""
+    >
+      <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI" />
+      <!-- 100 condition / 180 s -->
+      <Containable items="marihuana_fresh">
+        <StatusEffect
+          type="OnContaining"
+          target="Contained"
+          Condition="-0.5556"
+        />
+      </Containable>
+      <!-- usušená musí mít dovoleno v racku zůstat -->
+      <Containable items="marihuana" />
+    </ItemContainer>
+  </Item>
+</Items>

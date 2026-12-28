@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Items>
+  <Item
+    name="Cigarette paper"
+    identifier="cigarette_paper"
+    description="Thin paper for rolling."
+    category="Material"
+    maxstacksize="32"
+    maxstacksizecharacterinventory="8"
+    Tags="smallitem"
+    scale="0.5"
+    cargocontaineridentifier="metalcrate"
+    impactsoundtag="impact_soft"
+  >
+    <Sprite
+      texture="%ModDir%/Items/CigarettePaper/public/cigarettepaper.png"
+      sourcerect="0,0,128,128"
+      origin="0.5,0.5"
+      depth="0.55"
+    />
+    <Body radius="10" density="9" width="80" height="60" />
+    <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect" />
+    <Fabricate suitablefabricators="fabricator" requiredtime="3">
+      <RequiredItem identifier="organicfiber" amount="2" />
+    </Fabricate>
+  </Item>
+</Items>

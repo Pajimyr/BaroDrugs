@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Afflictions>
+  <!-- Knoppers: čistě vizuální peklo. Nabíhá od 0 do 30, nad 60 navíc zakrývá obraz -->
+  <Affliction
+    name="Knoppers"
+    description="The walls are breathing. You can barely see them do it."
+    identifier="knoppers_trip"
+    type="knoppers_trip"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="100"
+    showiconthreshold="1"
+  >
+    <Effect minstrength="0" maxstrength="30" strengthchange="-1.5"
+      minchromaticaberration="5" maxchromaticaberration="40"
+      minscreenblur="0.1" maxscreenblur="0.6"
+      minscreendistort="0" maxscreendistort="0.4"
+      minradialdistort="0" maxradialdistort="0.4"
+      graincolor="90,0,120,255" mingrainstrength="0" maxgrainstrength="3"
+      minfacetint="160,90,200,60" maxfacetint="160,90,200,120" />
+    <Effect minstrength="30" maxstrength="60" strengthchange="-1.5"
+      minchromaticaberration="40" maxchromaticaberration="80"
+      minscreenblur="0.6" maxscreenblur="1.0"
+      minscreendistort="0.4" maxscreendistort="0.9"
+      minradialdistort="0.4" maxradialdistort="1.0"
+      graincolor="90,0,120,255" mingrainstrength="3" maxgrainstrength="7"
+      minfacetint="160,90,200,120" maxfacetint="90,200,90,160">
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_paranoia" amount="6" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="60" maxstrength="100" strengthchange="-1.5"
+      minchromaticaberration="80" maxchromaticaberration="150"
+      minscreenblur="1.0" maxscreenblur="1.5"
+      minscreendistort="0.9" maxscreendistort="1.5"
+      minradialdistort="1.0" maxradialdistort="2.0"
+      graincolor="90,0,120,255" mingrainstrength="7" maxgrainstrength="10"
+      minfacetint="90,200,90,160" maxfacetint="200,40,40,180"
+      MinAfflictionOverlayAlphaMultiplier="0.2" MaxAfflictionOverlayAlphaMultiplier="0.7">
+      <StatusEffect target="Character" ObstructVision="true" setvalue="true" />
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_paranoia" amount="10" />
+      </StatusEffect>
+    </Effect>
+    <!-- krátké výpadky zraku -->
+    <PeriodicEffect mininterval="8" maxinterval="14" minstrength="40" maxstrength="100">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="blind" amount="24" />
+      </StatusEffect>
+    </PeriodicEffect>
+    <AfflictionOverlay texture="Content/UI/blindoverlay.png" />
+    <icon texture="%ModDir%/Afflictions/status_badtrip.png" sourcerect="0,0,128,128" color="190,90,255,255" origin="0,0" />
+  </Affliction>
+</Afflictions>

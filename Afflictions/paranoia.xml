@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Afflictions>
+  <!-- Hidden: hallucinations while too high. The element name gives the psychosis behaviour -->
+  <AfflictionPsychosis
+    name="Paranoia"
+    identifier="marihuana_paranoia"
+    type="marihuana_paranoia"
+    limbspecific="false"
+    maxstrength="100"
+    showiconthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="100" strengthchange="-3" />
+  </AfflictionPsychosis>
+</Afflictions>

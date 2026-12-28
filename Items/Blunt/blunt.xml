@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Items>
+  <Item
+    name="Blunt"
+    identifier="blunt"
+    description="Hold the right mouse button to smoke. Go easy."
+    category="Misc"
+    maxstacksize="32"
+    maxstacksizecharacterinventory="8"
+    Tags="smallitem"
+    scale="0.25"
+    cargocontaineridentifier="metalcrate"
+    impactsoundtag="impact_soft"
+    isshootable="true"
+    requireaimtouse="true"
+  >
+    <Sprite
+      texture="%ModDir%/Items/Blunt/public/blunt.png"
+      sourcerect="0,0,128,128"
+      origin="0.5,0.5"
+      depth="0.55"
+    />
+    <Body radius="10" density="9" width="80" height="60" />
+    <Holdable
+      slots="Any,RightHand,LeftHand"
+      aimable="false"
+      aimpos="28,10"
+      handle1="10,-5"
+      msg="ItemMsgPickUpSelect"
+    >
+      <StatusEffect type="OnSecondaryUse" target="Character" duration="5" stackable="false">
+        <Affliction identifier="marihuana_high" amount="7" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-14.0">
+        <ParticleEmitter
+          particle="bluntsmoke"
+          particlespersecond="8"
+          anglemin="-8"
+          anglemax="8"
+          velocitymin="180"
+          velocitymax="260"
+          copyentityangle="true"
+        />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" interval="7">
+        <Sound file="Content/Items/Medical/ITEM_cigarette.ogg" range="250" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </Holdable>
+    <Fabricate suitablefabricators="fabricator" requiredtime="5">
+      <RequiredItem identifier="marihuana" amount="1" />
+      <RequiredItem identifier="cigarette_paper" amount="1" />
+    </Fabricate>
+  </Item>
+</Items>

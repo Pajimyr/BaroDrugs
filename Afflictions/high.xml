@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Afflictions>
+  <Affliction
+    name="High"
+    description="Everything is just alright..."
+    identifier="marihuana_high"
+    type="marihuana_high"
+    isbuff="true"
+    limbspecific="false"
+    maxstrength="100"
+  >
+    <!-- 0-50: good high -->
+    <Effect
+      minstrength="0"
+      maxstrength="50"
+      strengthchange="-1"
+      minspeedmultiplier="1.0"
+      maxspeedmultiplier="0.9"
+      minchromaticaberration="0"
+      maxchromaticaberration="10"
+      minscreenblur="0"
+      maxscreenblur="0.25"
+    >
+      <StatValue stattype="RepairSpeed" minvalue="-0.1" maxvalue="-0.1" />
+      <StatValue
+        stattype="MechanicalSkillBonus"
+        minvalue="-10"
+        maxvalue="-10"
+      />
+      <StatValue
+        stattype="ElectricalSkillBonus"
+        minvalue="-10"
+        maxvalue="-10"
+      />
+      <StatValue stattype="HelmSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-10" maxvalue="-10" />
+    </Effect>
+    <!-- 50-100: bad trip -->
+    <Effect
+      minstrength="50"
+      maxstrength="90"
+      strengthchange="-1"
+      minspeedmultiplier="0.8"
+      maxspeedmultiplier="0.65"
+      minchromaticaberration="10"
+      maxchromaticaberration="30"
+      minscreenblur="0.25"
+      maxscreenblur="0.6"
+      minscreendistort="0"
+      maxscreendistort="0.2"
+    >
+      <StatValue stattype="RepairSpeed" minvalue="-0.2" maxvalue="-0.2" />
+      <StatValue
+        stattype="MechanicalSkillBonus"
+        minvalue="-20"
+        maxvalue="-20"
+      />
+      <StatValue
+        stattype="ElectricalSkillBonus"
+        minvalue="-20"
+        maxvalue="-20"
+      />
+      <StatValue stattype="HelmSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatusEffect target="Character">
+        <TriggerAnimation
+          Type="Walk"
+          filename="DrunkenWalk"
+          priority="4"
+          ExpectedSpecies="Human"
+        />
+        <TriggerAnimation
+          Type="Run"
+          filename="DrunkenRun"
+          priority="4"
+          ExpectedSpecies="Human"
+        />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_paranoia" amount="6" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_badtrip" amount="100" />
+      </StatusEffect>
+      <!-- Heartbeat -->
+      <StatusEffect target="Character" interval="1">
+        <Sound
+          file="Content/Sounds/HeartbeatSystole1.ogg"
+          range="200"
+          selectionmode="Random"
+        />
+        <Sound file="Content/Sounds/HeartbeatSystole2.ogg" range="200" />
+        <Sound file="Content/Sounds/HeartbeatSystole3.ogg" range="200" />
+      </StatusEffect>
+    </Effect>
+    <!-- Random stumble: 2 s ragdoll every 10-18 s between 50 and 90 -->
+    <PeriodicEffect
+      mininterval="10"
+      maxinterval="18"
+      minstrength="50"
+      maxstrength="90"
+    >
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="stun" amount="2" />
+      </StatusEffect>
+    </PeriodicEffect>
+    <!-- Peak of the bad trip (90+): knocked out and trembling -->
+    <Effect
+      minstrength="90"
+      maxstrength="100"
+      strengthchange="-1"
+      convulseamount="0.25"
+      minspeedmultiplier="0.75"
+      maxspeedmultiplier="0.5"
+      minchromaticaberration="30"
+      maxchromaticaberration="80"
+      minscreenblur="0.6"
+      maxscreenblur="1.5"
+      minscreendistort="0.2"
+      maxscreendistort="0.8"
+    >
+      <StatValue stattype="RepairSpeed" minvalue="-0.2" maxvalue="-0.2" />
+      <StatValue
+        stattype="MechanicalSkillBonus"
+        minvalue="-20"
+        maxvalue="-20"
+      />
+      <StatValue
+        stattype="ElectricalSkillBonus"
+        minvalue="-20"
+        maxvalue="-20"
+      />
+      <StatValue stattype="HelmSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatusEffect target="Character" setvalue="true">
+        <Affliction identifier="stun" amount="1" />
+      </StatusEffect>
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_badtrip" amount="100" />
+      </StatusEffect>
+      <!-- Ringing ears -->
+      <StatusEffect target="Character" interval="9">
+        <Sound file="Content/Sounds/Tinnitus1.ogg" range="200" />
+      </StatusEffect>
+    </Effect>
+    <icon
+      texture="%ModDir%/Afflictions/status_high.png"
+      sourcerect="0,0,128,128"
+      color="255,255,255,255"
+      origin="0,0"
+    />
+  </Affliction>
+</Afflictions>
