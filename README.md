@@ -41,7 +41,11 @@ Only one quality is active at a time. When a better one kicks in, the weaker hig
 
 ### Find the dealer
 
-Look for the purple leaf in outposts. The dealer sells seeds and marijuana, and is the only one who buys them.
+The dealer is where everything starts: they sell seeds and marijuana, and are the only one who buys them.
+
+**They are not in every outpost.** Each time you start a round in an outpost there is a 40 % chance they show up. If you don't see them, the mod is not broken, you were just unlucky. Try the next outpost.
+
+When they are there, look for the purple leaf. They usually stand in the crew quarters; in an outpost without them, in a hallway or somewhere else inside.
 
 ![The dealer's store](media/store.jpg)
 
@@ -54,8 +58,6 @@ Look for the purple leaf in outposts. The dealer sells seeds and marijuana, and 
 ## Status
 
 Work in progress, built and tested in singleplayer. Multiplayer sync is not handled yet.
-
-Some values are still set for testing: the dealer spawns in every outpost (the target is 40 %) and plants grow faster than they should.
 
 If the Lua scripts are not running (check the F3 console), blunts do nothing and deconstructing a bud gives nothing. Run `cl_reloadluacs` or restart the game.
 
