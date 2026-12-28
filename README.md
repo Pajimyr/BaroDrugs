@@ -18,7 +18,7 @@ Cigarette paper is fabricated from 2 organic fiber, a blunt from 1 marijuana and
 
 The high does not hit at once. Smoke is absorbed over about half a minute, so you can have a second one while you still feel fine and regret it later.
 
-![Smoking a blunt](media/smoke.gif)
+![Buying from the dealer](media/shop.gif)
 
 ### Quality
 
@@ -37,7 +37,7 @@ Better weed is kinder, lasts longer and hits harder when you overdo it. Be caref
 
 Only one quality is active at a time. When a better one kicks in, the weaker high is gone.
 
-![Bad trip](media/badtrip.gif)
+![A crew member under purple light](media/purple.gif)
 
 ### Find the dealer
 
@@ -49,7 +49,7 @@ When they are there, look for the purple leaf. They usually stand in the crew qu
 
 ![The dealer and the purple leaf marker, above their head and at the edge of the screen](media/dealer.jpg)
 
-![The dealer's store](media/store.jpg)
+![A bad trip ending in a fall](media/fall.gif)
 
 ## Installation
 
