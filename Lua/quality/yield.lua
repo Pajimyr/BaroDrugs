@@ -33,5 +33,22 @@ Hook.Patch("drugs.yieldStack", "Barotrauma.Inventory+ItemSlot", "CanBePut",
     end,
     Hook.HookMethodType.After)
 
+-- console command for testing: drugsyield 3
+if CLIENT then
+    Game.AddCommand("drugsyield", "drugsyield [1-3]: set yield of seeds and buds you carry",
+        function(args)
+            local level = tonumber(args[1])
+            if Character.Controlled == nil or level == nil or level < 1 or level > 3 then
+                print("usage: drugsyield 1, 2 or 3")
+                return
+            end
+            for item in Character.Controlled.Inventory.AllItems do
+                if CONFIG.yieldItems[item.Prefab.Identifier.Value] then
+                    setYield(item, level)
+                    print(item.Name, ": yield ", level)
+                end
+            end
+        end)
+end
 
-return getYield
+return getYield, setYield

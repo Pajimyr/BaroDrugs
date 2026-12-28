@@ -15,7 +15,7 @@ local plantValues = nil -- values of the plant that is producing now
 local orderedBud = nil  -- what that plant has just ordered
 local queue = {}      -- values waiting for their buds, oldest first
 
-Hook.Patch("drugs.plantStart", "Barotrauma.Items.Components.Growable", "TryGenerateProduct",
+Hook.Patch("drugs.plantStart", "Barotrauma.Items.Components.Growable", "OnGrowthTick",
     function(growable, ptable)
         local seed = growable.Item
         if not CONFIG.yieldItems[seed.Prefab.Identifier.Value] then return end
@@ -39,7 +39,7 @@ Hook.Patch("drugs.plantOrder", "Barotrauma.EntitySpawner", "AddItemToSpawnQueue"
     end,
     Hook.HookMethodType.Before)
 
-Hook.Patch("drugs.plantEnd", "Barotrauma.Items.Components.Growable", "TryGenerateProduct",
+Hook.Patch("drugs.plantEnd", "Barotrauma.Items.Components.Growable", "OnGrowthTick",
     function(growable, ptable)
         local values = plantValues
         -- cleared first, so our own extra order below is not
