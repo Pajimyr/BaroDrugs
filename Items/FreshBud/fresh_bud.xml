@@ -23,6 +23,7 @@
     <Holdable slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect">
       <!-- condition snižuje drying rack; na nule se šiška změní v marihuanu -->
       <StatusEffect type="OnBroken" target="This">
+        <LuaHook name="drugs.dried" />
         <SpawnItem identifier="marihuana" spawnposition="SameInventory" SpawnIfInventoryFull="true" SpawnIfNotInInventory="true" />
         <Remove />
       </StatusEffect>
