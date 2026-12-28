@@ -95,7 +95,7 @@ Hook.Patch("drugs.minQuality", "Barotrauma.Items.Components.Quality", "set_Quali
 
         -- only items already in a slot, so loading a save does not
         -- rearrange stacks. One frame later the game is done with it
-        if item.ParentInventory ~= nil then
+        if item.ParentInventory ~= nil and not CONFIG.isGuest() then
             Timer.NextFrame(function() fixStack(item) end)
         end
     end,

@@ -2,6 +2,10 @@
 -- CONFIG: which items carry which value.
 ------------------------------------------------------------
 return {
+    -- true on a player's machine in multiplayer. The server decides
+    -- everything there and sends the result to the players
+    isGuest = function() return CLIENT and Game.IsMultiplayer end,
+
     cannabisItems = {
         marihuana_seed = true,
         marihuana_fresh = true,

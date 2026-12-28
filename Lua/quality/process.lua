@@ -3,7 +3,7 @@
 -- Each step remembers the quality of what goes in and gives
 -- it to what comes out.
 ------------------------------------------------------------
-local CONFIG = ...
+local CONFIG, setQuality = ...
 
 local dried = {}      -- qualities of buds that have just dried
 local rolled = {}     -- qualities for blunts being fabricated
@@ -11,6 +11,7 @@ local lastWeed = nil  -- quality of the weed last used up
 
 -- drying: called from fresh_bud.xml when the bud is dry
 Hook.Add("drugs.dried", "drugs.driedQuality", function(effect, deltaTime, bud)
+    if CONFIG.isGuest() then return end
     table.insert(dried, bud.Quality)
 end)
 
@@ -58,16 +59,15 @@ Hook.Patch("drugs.bluntToFloor", "Barotrauma.EntitySpawner", "AddItemToSpawnQueu
     },
     onBluntOrder, Hook.HookMethodType.Before)
 
--- the game writes its own quality right after creating the
--- item, so ours is applied one frame later
+-- the game writes its own quality after creating the item and may
+-- send it to players right away, so ours has to be in place now
 local WAITING = { marihuana = dried, blunt = rolled }
 
 Hook.Add("item.created", "drugs.processedQuality", function(item)
     local queue = WAITING[item.Prefab.Identifier.Value]
     if queue == nil or #queue == 0 then return end
 
-    local quality = table.remove(queue, 1)
-    Timer.NextFrame(function() item.Quality = quality end)
+    setQuality(item, table.remove(queue, 1))
 end)
 
 Hook.Add("roundStart", "drugs.processReset", function()

@@ -57,6 +57,7 @@ end
 
 -- called from blunt.xml every frame while smoking
 Hook.Add("drugs.smoked", "drugs.smoke", function(effect, deltaTime, blunt)
+    if CONFIG.isGuest() then return end
     local character = blunt.ParentInventory.Owner
     local level = math.max(blunt.Quality, currentLevel(character))
 
@@ -74,7 +75,7 @@ Hook.Add("think", "drugs.watchHigh", function()
     for character in Character.CharacterList do
         if character.IsDead then
             sober(character)
-        else
+        elseif not CONFIG.isGuest() then
             dropWeaker(character)
             local level = currentLevel(character)
 

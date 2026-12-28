@@ -6,7 +6,7 @@
 -- 2. it orders a bud to be spawned -> put them in a queue
 -- 3. the bud is created            -> take them and apply
 ------------------------------------------------------------
-local CONFIG, getYield, setYield = ...
+local CONFIG, getYield, setYield, setQuality = ...
 
 -- chance of one extra bud for each produced bud
 local EXTRA_BUD = { 0, 0.35, 0.75 }
@@ -17,6 +17,7 @@ local queue = {}      -- values waiting for their buds, oldest first
 
 Hook.Patch("drugs.plantStart", "Barotrauma.Items.Components.Growable", "OnGrowthTick",
     function(growable, ptable)
+        if CONFIG.isGuest() then return end
         local seed = growable.Item
         if not CONFIG.yieldItems[seed.Prefab.Identifier.Value] then return end
         plantValues = { cannabis = seed.Quality, yield = getYield(seed) }
@@ -61,7 +62,7 @@ Hook.Add("item.created", "drugs.budValues", function(item)
     if #queue == 0 or item.Prefab.Identifier.Value ~= "marihuana_fresh" then return end
 
     local values = table.remove(queue, 1)
-    item.Quality = values.cannabis
+    setQuality(item, values.cannabis)
     setYield(item, values.yield)
 end)
 
