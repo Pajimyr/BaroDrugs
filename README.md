@@ -18,6 +18,8 @@ Cigarette paper is fabricated from 2 organic fiber, a blunt from 1 marijuana and
 
 The high does not hit at once. Smoke is absorbed over about half a minute, so you can have a second one while you still feel fine and regret it later.
 
+A good high makes you quicker on your feet and at repairs, at the cost of some skill. A blunt also heals a bit of damage (10, 14 or 18 points by its quality), a weak alternative to morphine.
+
 ![A bad trip ending in a fall](media/fall.gif)
 
 ### Quality
@@ -33,9 +35,29 @@ The only way to better genes is to deconstruct fresh buds. Each bud turns into a
 
 The better one value already is, the harder it gets to raise the other: its upgrade chances are halved next to a 2★ and cut to a fifth next to a 3★. The deconstructor shows the odds for the bud that is next in line.
 
-Better weed is kinder, lasts longer and hits harder when you overdo it. Be careful, if you overdo it too much, you forget to breathe.
+Better weed gives a stronger buff, a smaller skill penalty, milder screen effects and a longer high. When you overdo it, its side effects are more likely and worse.
 
-Only one quality is active at a time. When a better one kicks in, the weaker high is gone.
+Qualities add up. When you smoke a better blunt, the high you already have becomes the better one and keeps growing; a weaker blunt adds to the better high.
+
+### Bad trip
+
+Above 70 High you are in a bad trip: cold sweat, a drunken walk, a heartbeat and a picture that wobbles and splits into colours. It gets worse at 90 and again at 110, and it stays until the whole high is over. The buffs fade and do not come back. Above 90 you pass out, above 100 you stop breathing and 150 kills you.
+
+On the way over 70 each side effect is rolled once (1★ / 2★ / 3★):
+
+| Side effect | Chance | Lasts |
+|---|---|---|
+| Nausea | always | 30–60 s |
+| Delayed input | 40 / 50 / 60 % | 30–60 s |
+| Stumbling | 30 / 40 / 50 % | 30–60 s |
+| Clumsiness (skills) | 30 / 40 / 50 % | 30–60 s |
+| Psychosis | 20 / 30 / 40 % | 3 min |
+
+When it is all over, a hangover slows you down for 30, 45 or 60 seconds.
+
+### Addiction
+
+Every blunt adds to a marijuana addiction, much slower than opiates and separate from them. From 20 up it feeds a withdrawal: shaking, nausea, a slow walk and, when it gets bad, delayed input. Smoking eases it for a while. The way out is to stop and sit through it.
 
 ![A crew member under purple light](media/purple.gif)
 
@@ -61,7 +83,7 @@ When they are there, look for the purple leaf. They usually stand in the crew qu
 
 ## Status
 
-Work in progress, built and tested in singleplayer. Multiplayer sync was not tested yet, looking forward to feedback on that.
+Work in progress, built and tested in singleplayer. Multiplayer is only partly tested and never with a second player, see [TODO_TESTING.md](TODO_TESTING.md). Feedback is welcome.
 
 If the Lua scripts are not running (check the F3 console), blunts do nothing and deconstructing a bud gives nothing. Run `cl_reloadluacs` or restart the game.
 
@@ -74,7 +96,7 @@ If the Lua scripts are not running (check the F3 console), blunts do nothing and
 - [x] Blunt
 - [x] Knoppers Blunt, the one you should not smoke
 - [x] High effect with skill penalties
-- [x] Bad trip when you smoke too much: stumbling, nausea, hallucinations, knockout
+- [x] Bad trip when you smoke too much, lasting until the high is over
 - [x] Custom status icons and smoke particles
 
 ### Growing
@@ -102,21 +124,20 @@ If the Lua scripts are not running (check the F3 console), blunts do nothing and
 ### Effects and overdose
 
 - [x] Delayed onset: smoke is absorbed over time
-- [x] Buffs that grow with quality: Hyperactivity and In the Flow
-- [x] Skill penalties, screen effects, stumbling and nausea that depend on quality
+- [x] Buffs that grow with quality, lost in a bad trip
+- [x] Skill penalties and screen effects that depend on quality
 - [x] Overdose: suffocation and death
 - [ ] Medicine that pulls you out of an overdose, a job for the doctor
 
 ### Side effects and addiction
 
-- [ ] Random side effects per drug, each with its own chance
-- [ ] Unresponsiveness and input delay
-- [ ] Marijuana addiction, much slower than morphine
-- [ ] Marijuana as an alternative to opioids
-- [ ] Substitute drug for getting clean: expensive or hard to make, no buffs, milder downsides
-- [ ] Withdrawal: vomiting, psychosis, fake enemies on board and on sonar
-- [ ] Hangover
-- [ ] Pills for hangover and side effects
+- [x] Random side effects, each with its own chance
+- [x] Input delay: movement, aiming, turrets and the helm
+- [x] Marijuana addiction and withdrawal
+- [x] Smoking heals a bit, a weak alternative to opioids
+- [x] Hangover
+- [ ] Hallucinations: fake enemies on board and on sonar
+- [ ] Pills for the hangover and side effects
 
 ### Missions and consequences
 

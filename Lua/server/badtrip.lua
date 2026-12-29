@@ -70,8 +70,13 @@ local function keepBadTrip(character, level)
 
     local over = not high(character)
     set(character, "drugs_spoiled", over and 0 or spoiled)
+    -- how bad it looks follows the current High, never under 70
+    local look = CONFIG.badTripHigh
     for quality = 1, 3 do
-        set(character, "marihuana_badtrip" .. SUFFIX[quality], (quality == spoiled and not over) and 1 or 0)
+        look = math.max(look, strength(character, CONFIG.highAfflictions[quality]))
+    end
+    for quality = 1, 3 do
+        set(character, "marihuana_badtrip" .. SUFFIX[quality], (quality == spoiled and not over) and look or 0)
     end
 end
 

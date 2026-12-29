@@ -42,6 +42,8 @@ return {
 
     -- High from which it is a bad trip
     badTripHigh = 70,
+    -- how much faster the picture wobbles in a bad trip, 0 = as usual
+    waveSpeed = 80,
 
     -- what a bad trip may bring: chance in % from 1 to 3 stars,
     -- lasting from..to seconds
