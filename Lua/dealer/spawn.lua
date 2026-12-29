@@ -2,7 +2,7 @@
 -- SPAWN: at round start each dealer may appear in the outpost
 -- together with their own store.
 ------------------------------------------------------------
-local DEALERS = ...
+local DEALERS, restock = ...
 
 local NPCSet = LuaUserData.CreateStatic("Barotrauma.NPCSet")
 
@@ -58,6 +58,9 @@ local function spawnDealer(dealerId)
             prefab.GiveItems(npc, npc.Submarine, spawnPoint)
             prefab.InitializeCharacter(npc, spawnPoint)
         end)
+
+    -- last, so an error here cannot stop the dealer from appearing
+    restock(location, dealerId)
 end
 
 Hook.Add("roundStart", "drugs.dealer", function()
