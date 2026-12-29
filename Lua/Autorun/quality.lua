@@ -26,8 +26,10 @@ load("quality/cannabis.lua", variants)
 
 load("server/plant.lua", CONFIG, variants)
 load("server/smoking.lua", CONFIG)
+load("server/badtrip.lua", CONFIG)
 load("server/decon.lua", CONFIG, variants, levelOdds)
 
 local stars = load("quality/tooltip.lua", variants)
 load("quality/store.lua", variants, stars)
 load("quality/decon_list.lua", CONFIG, variants, stars, levelOdds)
+load("unresponsiveness.lua", CONFIG)

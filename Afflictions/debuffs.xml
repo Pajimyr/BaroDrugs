@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Afflictions>
+  <!-- What a bad trip may bring (Lua/server/badtrip.lua), one per
+       cannabis quality. Strength is the number of seconds left, so
+       they wear off on their own, whatever High does. The better
+       the cannabis, the worse they are -->
+  <Affliction
+    name="Queasy"
+    description="Your stomach turns."
+    identifier="drugs_nausea"
+    type="drugs_nausea"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1"></Effect>
+    <PeriodicEffect mininterval="15" maxinterval="20" minstrength="0" maxstrength="60">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="nausea" amount="25" />
+      </StatusEffect>
+    </PeriodicEffect>
+  </Affliction>
+  <Affliction
+    name="Stumbling"
+    description="Your legs do not listen."
+    identifier="drugs_stumbling"
+    type="drugs_stumbling"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1"></Effect>
+    <PeriodicEffect mininterval="16" maxinterval="24" minstrength="0" maxstrength="60">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="stun" amount="2" />
+      </StatusEffect>
+    </PeriodicEffect>
+    <icon texture="%ModDir%/Afflictions/status_stumbling.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Clumsy"
+    description="Everything slips out of your hands."
+    identifier="drugs_clumsy"
+    type="drugs_clumsy"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1">
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-10" maxvalue="-10" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-10" maxvalue="-10" />
+    </Effect>
+    <icon texture="%ModDir%/Afflictions/status_clumsy.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Hangover"
+    description="Heavy head, heavy legs."
+    identifier="drugs_hangover"
+    type="drugs_hangover"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1"
+    showicontoothersthreshold="1"
+    showinhealthscannerthreshold="1"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1" minspeedmultiplier="0.8" maxspeedmultiplier="0.8">
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-5" maxvalue="-5" />
+    </Effect>
+    <icon texture="%ModDir%/Afflictions/status_hangover.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Queasy"
+    description="Your stomach turns."
+    identifier="drugs_nausea2"
+    type="drugs_nausea"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1"></Effect>
+    <PeriodicEffect mininterval="12" maxinterval="16" minstrength="0" maxstrength="60">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="nausea" amount="25" />
+      </StatusEffect>
+    </PeriodicEffect>
+  </Affliction>
+  <Affliction
+    name="Stumbling"
+    description="Your legs do not listen."
+    identifier="drugs_stumbling2"
+    type="drugs_stumbling"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1"></Effect>
+    <PeriodicEffect mininterval="12" maxinterval="18" minstrength="0" maxstrength="60">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="stun" amount="2" />
+      </StatusEffect>
+    </PeriodicEffect>
+    <icon texture="%ModDir%/Afflictions/status_stumbling.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Clumsy"
+    description="Everything slips out of your hands."
+    identifier="drugs_clumsy2"
+    type="drugs_clumsy"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1">
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-15" maxvalue="-15" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-15" maxvalue="-15" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-15" maxvalue="-15" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-15" maxvalue="-15" />
+    </Effect>
+    <icon texture="%ModDir%/Afflictions/status_clumsy.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Hangover"
+    description="Heavy head, heavy legs."
+    identifier="drugs_hangover2"
+    type="drugs_hangover"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1"
+    showicontoothersthreshold="1"
+    showinhealthscannerthreshold="1"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1" minspeedmultiplier="0.8" maxspeedmultiplier="0.8">
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-5" maxvalue="-5" />
+    </Effect>
+    <icon texture="%ModDir%/Afflictions/status_hangover.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Queasy"
+    description="Your stomach turns."
+    identifier="drugs_nausea3"
+    type="drugs_nausea"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1"></Effect>
+    <PeriodicEffect mininterval="8" maxinterval="12" minstrength="0" maxstrength="60">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="nausea" amount="25" />
+      </StatusEffect>
+    </PeriodicEffect>
+  </Affliction>
+  <Affliction
+    name="Stumbling"
+    description="Your legs do not listen."
+    identifier="drugs_stumbling3"
+    type="drugs_stumbling"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1"></Effect>
+    <PeriodicEffect mininterval="8" maxinterval="12" minstrength="0" maxstrength="60">
+      <StatusEffect target="Character" disabledeltatime="true">
+        <Affliction identifier="stun" amount="2" />
+      </StatusEffect>
+    </PeriodicEffect>
+    <icon texture="%ModDir%/Afflictions/status_stumbling.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Clumsy"
+    description="Everything slips out of your hands."
+    identifier="drugs_clumsy3"
+    type="drugs_clumsy"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1">
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-20" maxvalue="-20" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-20" maxvalue="-20" />
+    </Effect>
+    <icon texture="%ModDir%/Afflictions/status_clumsy.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Hangover"
+    description="Heavy head, heavy legs."
+    identifier="drugs_hangover3"
+    type="drugs_hangover"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1"
+    showicontoothersthreshold="1"
+    showinhealthscannerthreshold="1"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1" minspeedmultiplier="0.8" maxspeedmultiplier="0.8">
+      <StatValue stattype="MechanicalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="ElectricalSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="HelmSkillBonus" minvalue="-5" maxvalue="-5" />
+      <StatValue stattype="WeaponsSkillBonus" minvalue="-5" maxvalue="-5" />
+    </Effect>
+    <icon texture="%ModDir%/Afflictions/status_hangover.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Psychosis"
+    description="Something is not right."
+    identifier="drugs_psychosis"
+    type="drugs_psychosis"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="180"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="180" strengthchange="-1">
+      <StatusEffect target="Character">
+        <Affliction identifier="marihuana_paranoia" amount="6" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+  <!-- Marks a bad trip that is going on, strength is its quality -->
+  <Affliction
+    name="Bad trip episode"
+    description=""
+    identifier="drugs_episode"
+    type="drugs_episode"
+    limbspecific="false"
+    maxstrength="3"
+    showiconthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="3" strengthchange="0" />
+  </Affliction>
+</Afflictions>

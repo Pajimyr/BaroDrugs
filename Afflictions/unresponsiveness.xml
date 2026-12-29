@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Afflictions>
+  <!-- Input delay, one per cannabis quality. Strength is the number
+       of seconds left and drops by one each second. How long the
+       delay is for each quality: Lua/config.lua -->
+  <Affliction
+    name="Unresponsiveness"
+    description="Your body answers late."
+    identifier="drugs_unresponsiveness"
+    type="drugs_unresponsiveness"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1" />
+    <icon texture="%ModDir%/Afflictions/status_unresponsiveness.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Unresponsiveness"
+    description="Your body answers late."
+    identifier="drugs_unresponsiveness2"
+    type="drugs_unresponsiveness"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1" />
+    <icon texture="%ModDir%/Afflictions/status_unresponsiveness.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Unresponsiveness"
+    description="Your body answers late."
+    identifier="drugs_unresponsiveness3"
+    type="drugs_unresponsiveness"
+    isbuff="false"
+    limbspecific="false"
+    indicatorlimb="Head"
+    maxstrength="60"
+    showiconthreshold="1000"
+    showicontoothersthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="60" strengthchange="-1" />
+    <icon texture="%ModDir%/Afflictions/status_unresponsiveness.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+</Afflictions>

@@ -19,6 +19,9 @@
   <Afflictions file="%ModDir%/Afflictions/paranoia.xml" />
   <Afflictions file="%ModDir%/Afflictions/badtrip.xml" />
   <Afflictions file="%ModDir%/Afflictions/knoppers.xml" />
+  <Afflictions file="%ModDir%/Afflictions/unresponsiveness.xml" />
+  <Afflictions file="%ModDir%/Afflictions/addiction.xml" />
+  <Afflictions file="%ModDir%/Afflictions/debuffs.xml" />
   <Particles file="%ModDir%/Particles/bluntsmoke.xml" />
   <Text file="%ModDir%/Texts/English.xml" />
   <NPCSets file="%ModDir%/NPC/dealer.xml" />

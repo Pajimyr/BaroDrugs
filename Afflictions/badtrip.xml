@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Afflictions>
-  <!-- Bad trip: visible while High is 70 or more. Kept alive by High, gone right after it drops -->
+  <!-- Bad trip, one per cannabis quality. Lua/server/badtrip.lua
+       gives it over 70 High and keeps it until the High is over -->
   <Affliction
     name="Bad trip"
     description="Cold sweat, head is spinning and you feel like throwing up."
@@ -8,21 +9,92 @@
     type="marihuana_badtrip"
     isbuff="false"
     limbspecific="false"
-    maxstrength="10"
+    maxstrength="1"
     showiconthreshold="1"
   >
-    <Effect
-      minstrength="0"
-      maxstrength="10"
-      strengthchange="-50"
-      minfacetint="150,190,130,110"
-      maxfacetint="150,190,130,110"
-    />
-    <icon
-      texture="%ModDir%/Afflictions/status_badtrip.png"
-      sourcerect="0,0,128,128"
-      color="255,255,255,255"
-      origin="0,0"
-    />
+    <Effect minstrength="0" maxstrength="1" strengthchange="0"
+      minchromaticaberration="20" maxchromaticaberration="20"
+      minscreenblur="0.4" maxscreenblur="0.4"
+      minfacetint="150,190,130,110" maxfacetint="150,190,130,110">
+      <StatusEffect target="Character">
+        <TriggerAnimation Type="Walk" filename="DrunkenWalk" priority="4" ExpectedSpecies="Human" />
+        <TriggerAnimation Type="Run" filename="DrunkenRun" priority="4" ExpectedSpecies="Human" />
+      </StatusEffect>
+      <!-- Heartbeat -->
+      <StatusEffect target="Character" interval="1">
+        <Sound file="Content/Sounds/HeartbeatSystole1.ogg" range="200" selectionmode="Random" />
+        <Sound file="Content/Sounds/HeartbeatSystole2.ogg" range="200" />
+        <Sound file="Content/Sounds/HeartbeatSystole3.ogg" range="200" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/Afflictions/status_badtrip.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Bad trip"
+    description="Cold sweat, head is spinning and you feel like throwing up."
+    identifier="marihuana_badtrip2"
+    type="marihuana_badtrip"
+    isbuff="false"
+    limbspecific="false"
+    maxstrength="1"
+    showiconthreshold="1"
+  >
+    <Effect minstrength="0" maxstrength="1" strengthchange="0"
+      minchromaticaberration="10" maxchromaticaberration="10"
+      minscreenblur="0.2" maxscreenblur="0.2"
+      minfacetint="150,190,130,110" maxfacetint="150,190,130,110">
+      <StatusEffect target="Character">
+        <TriggerAnimation Type="Walk" filename="DrunkenWalk" priority="4" ExpectedSpecies="Human" />
+        <TriggerAnimation Type="Run" filename="DrunkenRun" priority="4" ExpectedSpecies="Human" />
+      </StatusEffect>
+      <!-- Heartbeat -->
+      <StatusEffect target="Character" interval="1">
+        <Sound file="Content/Sounds/HeartbeatSystole1.ogg" range="200" selectionmode="Random" />
+        <Sound file="Content/Sounds/HeartbeatSystole2.ogg" range="200" />
+        <Sound file="Content/Sounds/HeartbeatSystole3.ogg" range="200" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/Afflictions/status_badtrip.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <Affliction
+    name="Bad trip"
+    description="Cold sweat, head is spinning and you feel like throwing up."
+    identifier="marihuana_badtrip3"
+    type="marihuana_badtrip"
+    isbuff="false"
+    limbspecific="false"
+    maxstrength="1"
+    showiconthreshold="1"
+  >
+    <Effect minstrength="0" maxstrength="1" strengthchange="0"
+      minchromaticaberration="5" maxchromaticaberration="5"
+      minscreenblur="0.1" maxscreenblur="0.1"
+      minfacetint="150,190,130,110" maxfacetint="150,190,130,110">
+      <StatusEffect target="Character">
+        <TriggerAnimation Type="Walk" filename="DrunkenWalk" priority="4" ExpectedSpecies="Human" />
+        <TriggerAnimation Type="Run" filename="DrunkenRun" priority="4" ExpectedSpecies="Human" />
+      </StatusEffect>
+      <!-- Heartbeat -->
+      <StatusEffect target="Character" interval="1">
+        <Sound file="Content/Sounds/HeartbeatSystole1.ogg" range="200" selectionmode="Random" />
+        <Sound file="Content/Sounds/HeartbeatSystole2.ogg" range="200" />
+        <Sound file="Content/Sounds/HeartbeatSystole3.ogg" range="200" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/Afflictions/status_badtrip.png" sourcerect="0,0,128,128" color="255,255,255,255" origin="0,0" />
+  </Affliction>
+  <!-- Marks a high that went wrong, strength is its quality:
+       no buffs until it is over -->
+  <Affliction
+    name="Spoiled high"
+    description=""
+    identifier="drugs_spoiled"
+    type="drugs_spoiled"
+    limbspecific="false"
+    maxstrength="3"
+    showiconthreshold="1000"
+    showinhealthscannerthreshold="1000"
+  >
+    <Effect minstrength="0" maxstrength="3" strengthchange="0" />
   </Affliction>
 </Afflictions>
