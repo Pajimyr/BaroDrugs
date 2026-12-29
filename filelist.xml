@@ -12,6 +12,7 @@
   <Item file="%ModDir%/Items/MarihuanaSeed/marihuana_seed.xml" />
   <Item file="%ModDir%/Items/FreshBud/fresh_bud.xml" />
   <Item file="%ModDir%/Items/DryingRack/drying_rack.xml" />
+  <Item file="%ModDir%/Items/variants.xml" />
   <Afflictions file="%ModDir%/Afflictions/high.xml" />
   <Afflictions file="%ModDir%/Afflictions/smoke.xml" />
   <Afflictions file="%ModDir%/Afflictions/buffs.xml" />

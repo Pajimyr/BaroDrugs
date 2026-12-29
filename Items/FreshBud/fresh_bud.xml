@@ -27,7 +27,6 @@
         <LuaHook name="drugs.deconstructed" />
       </StatusEffect>
       <StatusEffect type="OnBroken" target="This">
-        <LuaHook name="drugs.dried" />
         <SpawnItem identifier="marihuana" spawnposition="SameInventory" SpawnIfInventoryFull="true" SpawnIfNotInInventory="true" />
         <Remove />
       </StatusEffect>

@@ -7,7 +7,7 @@
     category="Misc"
     maxstacksize="32"
     maxstacksizecharacterinventory="8"
-    Tags="smallitem"
+    Tags="smallitem,marihuana_blunt"
     scale="0.25"
     cargocontaineridentifier="metalcrate"
     impactsoundtag="impact_soft"

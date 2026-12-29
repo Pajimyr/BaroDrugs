@@ -3,4 +3,6 @@
   <entityname.marihuana_plant>Marihuana</entityname.marihuana_plant>
   <npctitle.merchantdealer>Dealer</npctitle.merchantdealer>
   <storename.merchantdealer>Under the Counter</storename.merchantdealer>
+  <displayname.drugs_2stars>[itemname] **</displayname.drugs_2stars>
+  <displayname.drugs_3stars>[itemname] ***</displayname.drugs_3stars>
 </infotexts>

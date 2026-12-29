@@ -3,9 +3,7 @@
 -- seed. The seed can be better or worse than the bud, each
 -- of the two values is rolled on its own.
 ------------------------------------------------------------
-local CONFIG, getYield, setYield, setQuality, levelOdds = ...
-
-local newSeeds = {} -- values for seeds being created
+local CONFIG, variants, levelOdds = ...
 
 -- one random number picks a level according to the odds
 local function rollLevel(odds)
@@ -30,8 +28,7 @@ Hook.Add("drugs.deconstructed", "drugs.seedRoll", function(effect, deltaTime, bu
     local machine = bud.ParentInventory.Owner
     local output = machine.GetComponentString("Deconstructor").OutputContainer.Inventory
 
-    local cannabis = bud.Quality
-    local yield = getYield(bud)
+    local _, cannabis, yield = variants.of(bud)
 
     if math.random() < CONFIG.destroy[math.max(cannabis, yield)] then
         spawn("organicfiber", output)
@@ -41,18 +38,5 @@ Hook.Add("drugs.deconstructed", "drugs.seedRoll", function(effect, deltaTime, bu
     local newCannabis = rollLevel(levelOdds(cannabis, CONFIG.cannabisUpgrade, yield))
     local newYield = rollLevel(levelOdds(yield, CONFIG.yieldUpgrade, cannabis))
 
-    table.insert(newSeeds, { cannabis = newCannabis, yield = newYield })
-    spawn("marihuana_seed", output)
+    spawn(variants.id("marihuana_seed", newCannabis, newYield), output)
 end)
-
--- both values are set while the seed is being created, before
--- it gets into a slot, so it never lands on a wrong stack
-Hook.Add("item.created", "drugs.seedValues", function(item)
-    if #newSeeds == 0 or item.Prefab.Identifier.Value ~= "marihuana_seed" then return end
-
-    local values = table.remove(newSeeds, 1)
-    setQuality(item, values.cannabis)
-    setYield(item, values.yield)
-end)
-
-Hook.Add("roundStart", "drugs.deconReset", function() newSeeds = {} end)

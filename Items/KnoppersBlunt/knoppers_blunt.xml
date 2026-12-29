@@ -33,8 +33,8 @@
       </StatusEffect>
     </Holdable>
     <Fabricate suitablefabricators="fabricator" requiredtime="10">
-      <RequiredItem identifier="blunt" amount="1" />
-      <RequiredItem identifier="marihuana" amount="2" />
+      <RequiredItem tag="marihuana_blunt" defaultitem="blunt" amount="1" />
+      <RequiredItem tag="marihuana_driedbud" defaultitem="marihuana" amount="2" />
     </Fabricate>
   </Item>
 </Items>

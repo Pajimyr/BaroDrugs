@@ -1,26 +1,25 @@
 ------------------------------------------------------------
--- PLANT: buds get both values of the seed they grew from,
--- and a better yield means more buds.
+-- PLANT: a seed variant already grows the matching buds
+-- (see its XML). Here only: a better yield means more buds.
 --
--- 1. the plant decides to produce  -> remember its values
--- 2. it orders a bud to be spawned -> put them in a queue
--- 3. the bud is created            -> take them and apply
+-- 1. the plant starts a tick      -> remember its yield
+-- 2. it orders a bud to be spawned -> remember which one
+-- 3. the tick ends                -> maybe order one more
 ------------------------------------------------------------
-local CONFIG, getYield, setYield, setQuality = ...
+local CONFIG, variants = ...
 
 -- chance of one extra bud for each produced bud
 local EXTRA_BUD = { 0, 0.35, 0.75 }
 
-local plantValues = nil -- values of the plant that is producing now
-local orderedBud = nil  -- what that plant has just ordered
-local queue = {}      -- values waiting for their buds, oldest first
+local plantYield = nil -- yield of the plant that is producing now
+local orderedBud = nil -- what that plant has just ordered
 
 Hook.Patch("drugs.plantStart", "Barotrauma.Items.Components.Growable", "OnGrowthTick",
     function(growable, ptable)
         if CONFIG.isGuest() then return end
-        local seed = growable.Item
-        if not CONFIG.yieldItems[seed.Prefab.Identifier.Value] then return end
-        plantValues = { cannabis = seed.Quality, yield = getYield(seed) }
+        local base, _, yield = variants.of(growable.Item)
+        if base ~= "marihuana_seed" then return end
+        plantYield = yield
         orderedBud = nil
     end,
     Hook.HookMethodType.Before)
@@ -34,37 +33,24 @@ Hook.Patch("drugs.plantOrder", "Barotrauma.EntitySpawner", "AddItemToSpawnQueue"
         "System.Action`1[Barotrauma.Item]",
     },
     function(spawner, ptable)
-        if plantValues == nil then return end
+        if plantYield == nil then return end
         orderedBud = { prefab = ptable["itemPrefab"], position = ptable["worldPosition"] }
-        table.insert(queue, plantValues)
     end,
     Hook.HookMethodType.Before)
 
 Hook.Patch("drugs.plantEnd", "Barotrauma.Items.Components.Growable", "OnGrowthTick",
     function(growable, ptable)
-        local values = plantValues
+        local yield = plantYield
         -- cleared first, so our own extra order below is not
         -- caught by plantOrder as if the plant made it
-        plantValues = nil
+        plantYield = nil
 
         -- orderedBud stays nil when the plant produced nothing
         if orderedBud == nil then return end
 
-        if math.random() < EXTRA_BUD[values.yield] then
-            table.insert(queue, values)
+        if math.random() < EXTRA_BUD[yield] then
             Entity.Spawner.AddItemToSpawnQueue(orderedBud.prefab, orderedBud.position)
         end
         orderedBud = nil
     end,
     Hook.HookMethodType.After)
-
-Hook.Add("item.created", "drugs.budValues", function(item)
-    if #queue == 0 or item.Prefab.Identifier.Value ~= "marihuana_fresh" then return end
-
-    local values = table.remove(queue, 1)
-    setQuality(item, values.cannabis)
-    setYield(item, values.yield)
-end)
-
--- nothing from the previous round may leak into the next one
-Hook.Add("roundStart", "drugs.plantReset", function() queue = {} end)

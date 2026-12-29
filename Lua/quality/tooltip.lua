@@ -3,7 +3,7 @@
 -- for yield, both in the game's color of that level.
 -- The game font has no real star glyph, so it is a "*".
 ------------------------------------------------------------
-local CONFIG, getYield = ...
+local variants = ...
 
 if not CLIENT then return end
 
@@ -27,13 +27,12 @@ Hook.Patch("drugs.tooltipStars", "Barotrauma.Inventory+SlotReference", "RefreshT
     function(slot, ptable)
         local item = slot.Item
         if item == nil then return end
-        local id = item.Prefab.Identifier.Value
-        if not CONFIG.cannabisItems[id] then return end
+        local base, quality, yield = variants.of(item)
+        if not base then return end
 
-        local extra = " " .. stars(item.Quality)
-        if CONFIG.yieldItems[id] then
-            local level = getYield(item)
-            extra = extra .. "\n" .. colored(level, "(" .. LEVELS[level] .. " Yield)") .. " " .. stars(level)
+        local extra = " " .. stars(quality)
+        if base == "marihuana_seed" or base == "marihuana_fresh" then
+            extra = extra .. "\n" .. colored(yield, "(" .. LEVELS[yield] .. " Yield)") .. " " .. stars(yield)
         end
 
         -- the second line of the tooltip is the quality text

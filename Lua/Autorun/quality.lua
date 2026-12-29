@@ -19,16 +19,15 @@ local function load(file, ...)
 end
 
 local CONFIG = load("config.lua")
-
-local setQuality = load("utils/lock.lua")
-load("quality/cannabis.lua", CONFIG)
-local getYield, setYield = load("utils/yield.lua", CONFIG)
+local variants = load("utils/variants.lua")
 local levelOdds = load("utils/odds.lua", CONFIG)
 
-load("server/plant.lua", CONFIG, getYield, setYield, setQuality)
-load("server/process.lua", CONFIG, setQuality)
-load("server/smoking.lua", CONFIG)
-load("server/decon.lua", CONFIG, getYield, setYield, setQuality, levelOdds)
+load("quality/cannabis.lua", variants)
 
-local stars = load("quality/tooltip.lua", CONFIG, getYield)
-load("quality/decon_list.lua", CONFIG, getYield, stars, levelOdds)
+load("server/plant.lua", CONFIG, variants)
+load("server/smoking.lua", CONFIG)
+load("server/decon.lua", CONFIG, variants, levelOdds)
+
+local stars = load("quality/tooltip.lua", variants)
+load("quality/store.lua", variants, stars)
+load("quality/decon_list.lua", CONFIG, variants, stars, levelOdds)

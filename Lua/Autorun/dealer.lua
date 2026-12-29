@@ -11,6 +11,7 @@ if not File.Exists(folder .. "config.lua") then return end
 
 local DEALERS = loadfile(folder .. "config.lua")()
 
-loadfile(folder .. "selling.lua")(DEALERS)
+local variants = loadfile(modPath .. "/Lua/utils/variants.lua")()
+loadfile(folder .. "selling.lua")(DEALERS, variants)
 loadfile(folder .. "spawn.lua")(DEALERS)
 loadfile(folder .. "icon.lua")(DEALERS, modPath)

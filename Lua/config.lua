@@ -6,18 +6,6 @@ return {
     -- everything there and sends the result to the players
     isGuest = function() return CLIENT and Game.IsMultiplayer end,
 
-    cannabisItems = {
-        marihuana_seed = true,
-        marihuana_fresh = true,
-        marihuana = true,
-        blunt = true,
-    },
-    -- only what can still turn into a seed
-    yieldItems = {
-        marihuana_seed = true,
-        marihuana_fresh = true,
-    },
-
     -- smoking: how much smoke one second of a blunt gives
     -- (a whole blunt lasts about 7 seconds)
     smokePerSecond = 12,

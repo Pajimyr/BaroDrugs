@@ -75,7 +75,7 @@
     >
       <GuiFrame relativesize="0.2,0.2" anchor="Center" style="ItemUI" />
       <!-- 100 condition / 180 s -->
-      <Containable items="marihuana_fresh">
+      <Containable items="marihuana_freshbud">
         <StatusEffect
           type="OnContaining"
           target="Contained"
@@ -83,7 +83,7 @@
         />
       </Containable>
       <!-- usušená musí mít dovoleno v racku zůstat -->
-      <Containable items="marihuana" />
+      <Containable items="marihuana_driedbud" />
     </ItemContainer>
   </Item>
 </Items>

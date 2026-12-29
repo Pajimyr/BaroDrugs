@@ -4,7 +4,7 @@
 -- of fiber or seed for the bud that is next in line. The
 -- tooltip of the seed lists the chances of its qualities.
 ------------------------------------------------------------
-local CONFIG, getYield, stars, levelOdds = ...
+local CONFIG, variants, stars, levelOdds = ...
 
 if not CLIENT then return end
 
@@ -31,8 +31,7 @@ local function oddsLine(name, odds)
 end
 
 local function setSeedTooltip(icon, bud)
-    local cannabis = bud.Quality
-    local yield = getYield(bud)
+    local _, cannabis, yield = variants.of(bud)
 
     -- cut off what we added last time, keep the game's text
     local text = icon.ToolTip.NestedStr.Value
@@ -49,7 +48,7 @@ end
 local function nextBud(machine)
     local bud = nil
     for item in machine.InputContainer.Inventory.AllItems do
-        if item.Prefab.Identifier.Value == "marihuana_fresh" then bud = item end
+        if variants.of(item) == "marihuana_fresh" then bud = item end
     end
     return bud
 end
@@ -60,7 +59,8 @@ Hook.Patch("drugs.deconList", "Barotrauma.Items.Components.Deconstructor", "Refr
         local bud = nextBud(machine)
         if list == nil or bud == nil then return end
 
-        local destroy = CONFIG.destroy[math.max(bud.Quality, getYield(bud))]
+        local _, cannabis, yield = variants.of(bud)
+        local destroy = CONFIG.destroy[math.max(cannabis, yield)]
         local percent = math.floor(destroy * 100 + 0.5)
         local chances = {
             organicfiber = percent .. "%",
