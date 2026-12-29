@@ -41,7 +41,9 @@ Only one quality is active at a time. When a better one kicks in, the weaker hig
 
 ### Find the dealer
 
-The dealer is where everything starts: they sell seeds and marijuana, and are the only one who buys them.
+The dealer is where everything starts: they sell seeds and marijuana, and are the only one who buys them. Every quality is a separate item with its own price.
+
+**They don't offer everything.** Each visit the stock is rolled again, and the better the variant, the rarer it is. The odds are the same as for getting that level from a 1★ bud: marijuana is on offer 86 % of the time at 1★, 12 % at 2★ and 2 % at 3★. For seeds the cannabis and yield chances multiply, so a 3★ / 3★ seed is something you breed rather than buy.
 
 **They are not in every outpost.** Each time you start a round in an outpost there is a 40 % chance they show up. If you don't see them, the mod is not broken, you were just unlucky. Try the next outpost.
 
